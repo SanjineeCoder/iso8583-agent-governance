@@ -8,7 +8,7 @@ per-case limits, a kill switch and storm breaker, versioned learning with rollba
 governed-versus-ungoverned evaluation, documents generated from code, and a dashboard. Standard-library Python, no LLM,
 synthetic data only.
 
-**Live dashboard:** [GitHub Pages URL](docs/index.html) (the same page as `results/dashboard.html`; open it in any browser)
+**Live dashboard:** [GitHub Pages URL](https://sanjineecoder.github.io/iso8583-agent-governance/) (the same page as `results/dashboard.html`; open it in any browser)
 
 [![Governance dashboard: headline results and the demo day timeline](docs/img/dashboard_top.png)](docs/index.html)
 
