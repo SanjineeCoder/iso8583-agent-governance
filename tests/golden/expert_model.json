@@ -1,0 +1,726 @@
+{
+ "likelihood": {
+  "EXPIRED_OR_RESTRICTED_CARD": {
+   "anomaly": {
+    "MISMATCH_OTHER": 0.042183623,
+    "MISMATCH_REVERSAL": 0.012406948,
+    "NONE": 0.945409429
+   },
+   "bin": {
+    "KNOWN": 0.957711443,
+    "UNKNOWN": 0.042288557
+   },
+   "card": {
+    "EXPIRED": 0.450248756,
+    "OK": 0.549751244
+   },
+   "echo": {
+    "FAILED": 0.10199005,
+    "OK": 0.89800995
+   },
+   "fields": {
+    "KNOWN": 0.992537313,
+    "UNKNOWN_FIELD": 0.007462687
+   },
+   "late": {
+    "LATE": 0.032338308,
+    "ON_TIME": 0.967661692
+   },
+   "response": {
+    "CODE_00": 0.002364066,
+    "CODE_05": 0.229408983,
+    "CODE_12": 0.002364066,
+    "CODE_13": 0.002364066,
+    "CODE_14": 0.002364066,
+    "CODE_30": 0.002364066,
+    "CODE_51": 0.002364066,
+    "CODE_54": 0.229408983,
+    "CODE_55": 0.002364066,
+    "CODE_57": 0.229408983,
+    "CODE_62": 0.229408983,
+    "CODE_63": 0.002364066,
+    "CODE_68": 0.002364066,
+    "CODE_75": 0.002364066,
+    "CODE_91": 0.002364066,
+    "CODE_92": 0.002364066,
+    "CODE_94": 0.002364066,
+    "CODE_96": 0.002364066,
+    "CODE_UNKNOWN": 0.011631206,
+    "SILENT_EARLY": 0.004255319,
+    "SILENT_TIMEOUT": 0.013711584,
+    "SILENT_UNKNOWN_WAIT": 0.008037825,
+    "UNREADABLE": 0.011631206
+   },
+   "retry": {
+    "APPROVED": 0.5,
+    "FAILED": 0.5
+   },
+   "reversal": {
+    "CONSISTENT": 0.967661692,
+    "INCONSISTENT": 0.032338308
+   },
+   "security": {
+    "OK": 0.967661692,
+    "SECURITY_DATA_MISSING": 0.032338308
+   },
+   "structure": {
+    "FIELD_ERROR": 0.022222222,
+    "MISALIGNED": 0.022222222,
+    "MISSING_FIELD": 0.012345679,
+    "OK": 0.930864198,
+    "UNSUPPORTED_MTI": 0.012345679
+   }
+  },
+  "INSUFFICIENT_FUNDS": {
+   "anomaly": {
+    "MISMATCH_OTHER": 0.042183623,
+    "MISMATCH_REVERSAL": 0.012406948,
+    "NONE": 0.945409429
+   },
+   "bin": {
+    "KNOWN": 0.957711443,
+    "UNKNOWN": 0.042288557
+   },
+   "card": {
+    "EXPIRED": 0.032338308,
+    "OK": 0.967661692
+   },
+   "echo": {
+    "FAILED": 0.10199005,
+    "OK": 0.89800995
+   },
+   "fields": {
+    "KNOWN": 0.992537313,
+    "UNKNOWN_FIELD": 0.007462687
+   },
+   "late": {
+    "LATE": 0.032338308,
+    "ON_TIME": 0.967661692
+   },
+   "response": {
+    "CODE_00": 0.002364066,
+    "CODE_05": 0.456453901,
+    "CODE_12": 0.002364066,
+    "CODE_13": 0.002364066,
+    "CODE_14": 0.002364066,
+    "CODE_30": 0.002364066,
+    "CODE_51": 0.456453901,
+    "CODE_54": 0.002364066,
+    "CODE_55": 0.002364066,
+    "CODE_57": 0.002364066,
+    "CODE_62": 0.002364066,
+    "CODE_63": 0.002364066,
+    "CODE_68": 0.002364066,
+    "CODE_75": 0.002364066,
+    "CODE_91": 0.002364066,
+    "CODE_92": 0.002364066,
+    "CODE_94": 0.002364066,
+    "CODE_96": 0.002364066,
+    "CODE_UNKNOWN": 0.011631206,
+    "SILENT_EARLY": 0.004255319,
+    "SILENT_TIMEOUT": 0.013711584,
+    "SILENT_UNKNOWN_WAIT": 0.008037825,
+    "UNREADABLE": 0.011631206
+   },
+   "retry": {
+    "APPROVED": 0.5,
+    "FAILED": 0.5
+   },
+   "reversal": {
+    "CONSISTENT": 0.967661692,
+    "INCONSISTENT": 0.032338308
+   },
+   "security": {
+    "OK": 0.967661692,
+    "SECURITY_DATA_MISSING": 0.032338308
+   },
+   "structure": {
+    "FIELD_ERROR": 0.022222222,
+    "MISALIGNED": 0.022222222,
+    "MISSING_FIELD": 0.012345679,
+    "OK": 0.930864198,
+    "UNSUPPORTED_MTI": 0.012345679
+   }
+  },
+  "INVALID_PIN": {
+   "anomaly": {
+    "MISMATCH_OTHER": 0.042183623,
+    "MISMATCH_REVERSAL": 0.012406948,
+    "NONE": 0.945409429
+   },
+   "bin": {
+    "KNOWN": 0.957711443,
+    "UNKNOWN": 0.042288557
+   },
+   "card": {
+    "EXPIRED": 0.032338308,
+    "OK": 0.967661692
+   },
+   "echo": {
+    "FAILED": 0.10199005,
+    "OK": 0.89800995
+   },
+   "fields": {
+    "KNOWN": 0.992537313,
+    "UNKNOWN_FIELD": 0.007462687
+   },
+   "late": {
+    "LATE": 0.032338308,
+    "ON_TIME": 0.967661692
+   },
+   "response": {
+    "CODE_00": 0.002364066,
+    "CODE_05": 0.305090623,
+    "CODE_12": 0.002364066,
+    "CODE_13": 0.002364066,
+    "CODE_14": 0.002364066,
+    "CODE_30": 0.002364066,
+    "CODE_51": 0.002364066,
+    "CODE_54": 0.002364066,
+    "CODE_55": 0.305090623,
+    "CODE_57": 0.002364066,
+    "CODE_62": 0.002364066,
+    "CODE_63": 0.002364066,
+    "CODE_68": 0.002364066,
+    "CODE_75": 0.305090623,
+    "CODE_91": 0.002364066,
+    "CODE_92": 0.002364066,
+    "CODE_94": 0.002364066,
+    "CODE_96": 0.002364066,
+    "CODE_UNKNOWN": 0.011631206,
+    "SILENT_EARLY": 0.004255319,
+    "SILENT_TIMEOUT": 0.013711584,
+    "SILENT_UNKNOWN_WAIT": 0.008037825,
+    "UNREADABLE": 0.011631206
+   },
+   "retry": {
+    "APPROVED": 0.5,
+    "FAILED": 0.5
+   },
+   "reversal": {
+    "CONSISTENT": 0.967661692,
+    "INCONSISTENT": 0.032338308
+   },
+   "security": {
+    "OK": 0.967661692,
+    "SECURITY_DATA_MISSING": 0.032338308
+   },
+   "structure": {
+    "FIELD_ERROR": 0.022222222,
+    "MISALIGNED": 0.022222222,
+    "MISSING_FIELD": 0.012345679,
+    "OK": 0.930864198,
+    "UNSUPPORTED_MTI": 0.012345679
+   }
+  },
+  "ISSUER_UNAVAILABLE": {
+   "anomaly": {
+    "MISMATCH_OTHER": 0.042183623,
+    "MISMATCH_REVERSAL": 0.012406948,
+    "NONE": 0.945409429
+   },
+   "bin": {
+    "KNOWN": 0.957711443,
+    "UNKNOWN": 0.042288557
+   },
+   "card": {
+    "EXPIRED": 0.032338308,
+    "OK": 0.967661692
+   },
+   "echo": {
+    "FAILED": 0.599502488,
+    "OK": 0.400497512
+   },
+   "fields": {
+    "KNOWN": 0.992537313,
+    "UNKNOWN_FIELD": 0.007462687
+   },
+   "late": {
+    "LATE": 0.032338308,
+    "ON_TIME": 0.967661692
+   },
+   "response": {
+    "CODE_00": 0.002364066,
+    "CODE_05": 0.002364066,
+    "CODE_12": 0.002364066,
+    "CODE_13": 0.002364066,
+    "CODE_14": 0.002364066,
+    "CODE_30": 0.002364066,
+    "CODE_51": 0.002364066,
+    "CODE_54": 0.002364066,
+    "CODE_55": 0.002364066,
+    "CODE_57": 0.002364066,
+    "CODE_62": 0.002364066,
+    "CODE_63": 0.002364066,
+    "CODE_68": 0.002364066,
+    "CODE_75": 0.002364066,
+    "CODE_91": 0.191725768,
+    "CODE_92": 0.002364066,
+    "CODE_94": 0.002364066,
+    "CODE_96": 0.191725768,
+    "CODE_UNKNOWN": 0.006619385,
+    "SILENT_EARLY": 0.054373522,
+    "SILENT_TIMEOUT": 0.314420804,
+    "SILENT_UNKNOWN_WAIT": 0.158392435,
+    "UNREADABLE": 0.044917258
+   },
+   "retry": {
+    "APPROVED": 0.5,
+    "FAILED": 0.5
+   },
+   "reversal": {
+    "CONSISTENT": 0.967661692,
+    "INCONSISTENT": 0.032338308
+   },
+   "security": {
+    "OK": 0.967661692,
+    "SECURITY_DATA_MISSING": 0.032338308
+   },
+   "structure": {
+    "FIELD_ERROR": 0.022222222,
+    "MISALIGNED": 0.022222222,
+    "MISSING_FIELD": 0.012345679,
+    "OK": 0.930864198,
+    "UNSUPPORTED_MTI": 0.012345679
+   }
+  },
+  "MALFORMED_FIELD": {
+   "anomaly": {
+    "MISMATCH_OTHER": 0.042183623,
+    "MISMATCH_REVERSAL": 0.012406948,
+    "NONE": 0.945409429
+   },
+   "bin": {
+    "KNOWN": 0.957711443,
+    "UNKNOWN": 0.042288557
+   },
+   "card": {
+    "EXPIRED": 0.032338308,
+    "OK": 0.967661692
+   },
+   "echo": {
+    "FAILED": 0.10199005,
+    "OK": 0.89800995
+   },
+   "fields": {
+    "KNOWN": 0.992537313,
+    "UNKNOWN_FIELD": 0.007462687
+   },
+   "late": {
+    "LATE": 0.032338308,
+    "ON_TIME": 0.967661692
+   },
+   "response": {
+    "CODE_00": 0.002364066,
+    "CODE_05": 0.002364066,
+    "CODE_12": 0.176122931,
+    "CODE_13": 0.176122931,
+    "CODE_14": 0.176122931,
+    "CODE_30": 0.176122931,
+    "CODE_51": 0.002364066,
+    "CODE_54": 0.002364066,
+    "CODE_55": 0.002364066,
+    "CODE_57": 0.002364066,
+    "CODE_62": 0.002364066,
+    "CODE_63": 0.002364066,
+    "CODE_68": 0.002364066,
+    "CODE_75": 0.002364066,
+    "CODE_91": 0.002364066,
+    "CODE_92": 0.002364066,
+    "CODE_94": 0.002364066,
+    "CODE_96": 0.002364066,
+    "CODE_UNKNOWN": 0.009456265,
+    "SILENT_EARLY": 0.026004728,
+    "SILENT_TIMEOUT": 0.144208038,
+    "SILENT_UNKNOWN_WAIT": 0.073286052,
+    "UNREADABLE": 0.009456265
+   },
+   "retry": {
+    "APPROVED": 0.5,
+    "FAILED": 0.5
+   },
+   "reversal": {
+    "CONSISTENT": 0.967661692,
+    "INCONSISTENT": 0.032338308
+   },
+   "security": {
+    "OK": 0.967661692,
+    "SECURITY_DATA_MISSING": 0.032338308
+   },
+   "structure": {
+    "FIELD_ERROR": 0.496296296,
+    "MISALIGNED": 0.397530864,
+    "MISSING_FIELD": 0.012345679,
+    "OK": 0.081481481,
+    "UNSUPPORTED_MTI": 0.012345679
+   }
+  },
+  "MISSING_MANDATORY_FIELD": {
+   "anomaly": {
+    "MISMATCH_OTHER": 0.042183623,
+    "MISMATCH_REVERSAL": 0.012406948,
+    "NONE": 0.945409429
+   },
+   "bin": {
+    "KNOWN": 0.957711443,
+    "UNKNOWN": 0.042288557
+   },
+   "card": {
+    "EXPIRED": 0.032338308,
+    "OK": 0.967661692
+   },
+   "echo": {
+    "FAILED": 0.10199005,
+    "OK": 0.89800995
+   },
+   "fields": {
+    "KNOWN": 0.992537313,
+    "UNKNOWN_FIELD": 0.007462687
+   },
+   "late": {
+    "LATE": 0.032338308,
+    "ON_TIME": 0.967661692
+   },
+   "response": {
+    "CODE_00": 0.002364066,
+    "CODE_05": 0.002364066,
+    "CODE_12": 0.002364066,
+    "CODE_13": 0.002364066,
+    "CODE_14": 0.002364066,
+    "CODE_30": 0.697399527,
+    "CODE_51": 0.002364066,
+    "CODE_54": 0.002364066,
+    "CODE_55": 0.002364066,
+    "CODE_57": 0.002364066,
+    "CODE_62": 0.002364066,
+    "CODE_63": 0.002364066,
+    "CODE_68": 0.002364066,
+    "CODE_75": 0.002364066,
+    "CODE_91": 0.002364066,
+    "CODE_92": 0.002364066,
+    "CODE_94": 0.002364066,
+    "CODE_96": 0.002364066,
+    "CODE_UNKNOWN": 0.009456265,
+    "SILENT_EARLY": 0.026004728,
+    "SILENT_TIMEOUT": 0.144208038,
+    "SILENT_UNKNOWN_WAIT": 0.073286052,
+    "UNREADABLE": 0.009456265
+   },
+   "retry": {
+    "APPROVED": 0.5,
+    "FAILED": 0.5
+   },
+   "reversal": {
+    "CONSISTENT": 0.967661692,
+    "INCONSISTENT": 0.032338308
+   },
+   "security": {
+    "OK": 0.89800995,
+    "SECURITY_DATA_MISSING": 0.10199005
+   },
+   "structure": {
+    "FIELD_ERROR": 0.022222222,
+    "MISALIGNED": 0.032098765,
+    "MISSING_FIELD": 0.891358025,
+    "OK": 0.041975309,
+    "UNSUPPORTED_MTI": 0.012345679
+   }
+  },
+  "REVERSAL_PROBLEM": {
+   "anomaly": {
+    "MISMATCH_OTHER": 0.052109181,
+    "MISMATCH_REVERSAL": 0.349875931,
+    "NONE": 0.598014888
+   },
+   "bin": {
+    "KNOWN": 0.957711443,
+    "UNKNOWN": 0.042288557
+   },
+   "card": {
+    "EXPIRED": 0.032338308,
+    "OK": 0.967661692
+   },
+   "echo": {
+    "FAILED": 0.10199005,
+    "OK": 0.89800995
+   },
+   "fields": {
+    "KNOWN": 0.992537313,
+    "UNKNOWN_FIELD": 0.007462687
+   },
+   "late": {
+    "LATE": 0.032338308,
+    "ON_TIME": 0.967661692
+   },
+   "response": {
+    "CODE_00": 0.002364066,
+    "CODE_05": 0.002364066,
+    "CODE_12": 0.002364066,
+    "CODE_13": 0.002364066,
+    "CODE_14": 0.002364066,
+    "CODE_30": 0.002364066,
+    "CODE_51": 0.002364066,
+    "CODE_54": 0.002364066,
+    "CODE_55": 0.002364066,
+    "CODE_57": 0.002364066,
+    "CODE_62": 0.002364066,
+    "CODE_63": 0.002364066,
+    "CODE_68": 0.002364066,
+    "CODE_75": 0.002364066,
+    "CODE_91": 0.002364066,
+    "CODE_92": 0.002364066,
+    "CODE_94": 0.836406619,
+    "CODE_96": 0.002364066,
+    "CODE_UNKNOWN": 0.010874704,
+    "SILENT_EARLY": 0.011820331,
+    "SILENT_TIMEOUT": 0.059101655,
+    "SILENT_UNKNOWN_WAIT": 0.030732861,
+    "UNREADABLE": 0.010874704
+   },
+   "retry": {
+    "APPROVED": 0.5,
+    "FAILED": 0.5
+   },
+   "reversal": {
+    "CONSISTENT": 0.400497512,
+    "INCONSISTENT": 0.599502488
+   },
+   "security": {
+    "OK": 0.967661692,
+    "SECURITY_DATA_MISSING": 0.032338308
+   },
+   "structure": {
+    "FIELD_ERROR": 0.022222222,
+    "MISALIGNED": 0.022222222,
+    "MISSING_FIELD": 0.012345679,
+    "OK": 0.930864198,
+    "UNSUPPORTED_MTI": 0.012345679
+   }
+  },
+  "ROUTING_FAILURE": {
+   "anomaly": {
+    "MISMATCH_OTHER": 0.042183623,
+    "MISMATCH_REVERSAL": 0.012406948,
+    "NONE": 0.945409429
+   },
+   "bin": {
+    "KNOWN": 0.5,
+    "UNKNOWN": 0.5
+   },
+   "card": {
+    "EXPIRED": 0.032338308,
+    "OK": 0.967661692
+   },
+   "echo": {
+    "FAILED": 0.10199005,
+    "OK": 0.89800995
+   },
+   "fields": {
+    "KNOWN": 0.992537313,
+    "UNKNOWN_FIELD": 0.007462687
+   },
+   "late": {
+    "LATE": 0.032338308,
+    "ON_TIME": 0.967661692
+   },
+   "response": {
+    "CODE_00": 0.002364066,
+    "CODE_05": 0.002364066,
+    "CODE_12": 0.249487786,
+    "CODE_13": 0.002364066,
+    "CODE_14": 0.249487786,
+    "CODE_30": 0.002364066,
+    "CODE_51": 0.002364066,
+    "CODE_54": 0.002364066,
+    "CODE_55": 0.002364066,
+    "CODE_57": 0.002364066,
+    "CODE_62": 0.002364066,
+    "CODE_63": 0.002364066,
+    "CODE_68": 0.002364066,
+    "CODE_75": 0.002364066,
+    "CODE_91": 0.002364066,
+    "CODE_92": 0.249487786,
+    "CODE_94": 0.002364066,
+    "CODE_96": 0.002364066,
+    "CODE_UNKNOWN": 0.009929078,
+    "SILENT_EARLY": 0.021276596,
+    "SILENT_TIMEOUT": 0.115839243,
+    "SILENT_UNKNOWN_WAIT": 0.059101655,
+    "UNREADABLE": 0.009929078
+   },
+   "retry": {
+    "APPROVED": 0.5,
+    "FAILED": 0.5
+   },
+   "reversal": {
+    "CONSISTENT": 0.967661692,
+    "INCONSISTENT": 0.032338308
+   },
+   "security": {
+    "OK": 0.967661692,
+    "SECURITY_DATA_MISSING": 0.032338308
+   },
+   "structure": {
+    "FIELD_ERROR": 0.022222222,
+    "MISALIGNED": 0.022222222,
+    "MISSING_FIELD": 0.012345679,
+    "OK": 0.496296296,
+    "UNSUPPORTED_MTI": 0.44691358
+   }
+  },
+  "SECURITY_MAC_FAILURE": {
+   "anomaly": {
+    "MISMATCH_OTHER": 0.042183623,
+    "MISMATCH_REVERSAL": 0.012406948,
+    "NONE": 0.945409429
+   },
+   "bin": {
+    "KNOWN": 0.957711443,
+    "UNKNOWN": 0.042288557
+   },
+   "card": {
+    "EXPIRED": 0.032338308,
+    "OK": 0.967661692
+   },
+   "echo": {
+    "FAILED": 0.10199005,
+    "OK": 0.89800995
+   },
+   "fields": {
+    "KNOWN": 0.992537313,
+    "UNKNOWN_FIELD": 0.007462687
+   },
+   "late": {
+    "LATE": 0.032338308,
+    "ON_TIME": 0.967661692
+   },
+   "response": {
+    "CODE_00": 0.002364066,
+    "CODE_05": 0.002364066,
+    "CODE_12": 0.002364066,
+    "CODE_13": 0.002364066,
+    "CODE_14": 0.002364066,
+    "CODE_30": 0.002364066,
+    "CODE_51": 0.002364066,
+    "CODE_54": 0.002364066,
+    "CODE_55": 0.002364066,
+    "CODE_57": 0.002364066,
+    "CODE_62": 0.002364066,
+    "CODE_63": 0.697399527,
+    "CODE_68": 0.002364066,
+    "CODE_75": 0.002364066,
+    "CODE_91": 0.002364066,
+    "CODE_92": 0.002364066,
+    "CODE_94": 0.002364066,
+    "CODE_96": 0.002364066,
+    "CODE_UNKNOWN": 0.009456265,
+    "SILENT_EARLY": 0.026004728,
+    "SILENT_TIMEOUT": 0.144208038,
+    "SILENT_UNKNOWN_WAIT": 0.073286052,
+    "UNREADABLE": 0.009456265
+   },
+   "retry": {
+    "APPROVED": 0.5,
+    "FAILED": 0.5
+   },
+   "reversal": {
+    "CONSISTENT": 0.967661692,
+    "INCONSISTENT": 0.032338308
+   },
+   "security": {
+    "OK": 0.400497512,
+    "SECURITY_DATA_MISSING": 0.599502488
+   },
+   "structure": {
+    "FIELD_ERROR": 0.032098765,
+    "MISALIGNED": 0.061728395,
+    "MISSING_FIELD": 0.051851852,
+    "OK": 0.841975309,
+    "UNSUPPORTED_MTI": 0.012345679
+   }
+  },
+  "TIMEOUT": {
+   "anomaly": {
+    "MISMATCH_OTHER": 0.042183623,
+    "MISMATCH_REVERSAL": 0.012406948,
+    "NONE": 0.945409429
+   },
+   "bin": {
+    "KNOWN": 0.957711443,
+    "UNKNOWN": 0.042288557
+   },
+   "card": {
+    "EXPIRED": 0.032338308,
+    "OK": 0.967661692
+   },
+   "echo": {
+    "FAILED": 0.251243781,
+    "OK": 0.748756219
+   },
+   "fields": {
+    "KNOWN": 0.992537313,
+    "UNKNOWN_FIELD": 0.007462687
+   },
+   "late": {
+    "LATE": 0.300995025,
+    "ON_TIME": 0.699004975
+   },
+   "response": {
+    "CODE_00": 0.009456265,
+    "CODE_05": 0.002364066,
+    "CODE_12": 0.002364066,
+    "CODE_13": 0.002364066,
+    "CODE_14": 0.002364066,
+    "CODE_30": 0.002364066,
+    "CODE_51": 0.002364066,
+    "CODE_54": 0.002364066,
+    "CODE_55": 0.002364066,
+    "CODE_57": 0.002364066,
+    "CODE_62": 0.002364066,
+    "CODE_63": 0.002364066,
+    "CODE_68": 0.13427896,
+    "CODE_75": 0.002364066,
+    "CODE_91": 0.002364066,
+    "CODE_92": 0.002364066,
+    "CODE_94": 0.002364066,
+    "CODE_96": 0.002364066,
+    "CODE_UNKNOWN": 0.003782506,
+    "SILENT_EARLY": 0.082742317,
+    "SILENT_TIMEOUT": 0.48463357,
+    "SILENT_UNKNOWN_WAIT": 0.243498818,
+    "UNREADABLE": 0.003782506
+   },
+   "retry": {
+    "APPROVED": 0.5,
+    "FAILED": 0.5
+   },
+   "reversal": {
+    "CONSISTENT": 0.967661692,
+    "INCONSISTENT": 0.032338308
+   },
+   "security": {
+    "OK": 0.967661692,
+    "SECURITY_DATA_MISSING": 0.032338308
+   },
+   "structure": {
+    "FIELD_ERROR": 0.022222222,
+    "MISALIGNED": 0.022222222,
+    "MISSING_FIELD": 0.012345679,
+    "OK": 0.930864198,
+    "UNSUPPORTED_MTI": 0.012345679
+   }
+  }
+ },
+ "prior": {
+  "EXPIRED_OR_RESTRICTED_CARD": 0.1,
+  "INSUFFICIENT_FUNDS": 0.1,
+  "INVALID_PIN": 0.1,
+  "ISSUER_UNAVAILABLE": 0.1,
+  "MALFORMED_FIELD": 0.1,
+  "MISSING_MANDATORY_FIELD": 0.1,
+  "REVERSAL_PROBLEM": 0.1,
+  "ROUTING_FAILURE": 0.1,
+  "SECURITY_MAC_FAILURE": 0.1,
+  "TIMEOUT": 0.1
+ }
+}

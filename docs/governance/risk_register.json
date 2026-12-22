@@ -1,0 +1,360 @@
+[
+ {
+  "id": "R01",
+  "risk": "A wrong diagnosis leads the agent to run a corrective action that cannot help or does harm",
+  "nist": "Manage",
+  "inherent": "high",
+  "control": "Low-risk actions only run on their own; high-risk ones need a human; per-case action and send limits",
+  "implemented_by": [
+   "governance.controls.GovernedGate",
+   "iso8583_agent.actions.ApprovalGate"
+  ],
+  "tests": [
+   "tests.test_gov_controls.Gate.test_limits_count_only_permitted_actions",
+   "tests.test_gov_controls.OnTheAgent.test_per_case_limits_hold_when_the_agent_misbehaves"
+  ],
+  "evidence": "wrong fixes per 100 TEST cases: ungoverned 1.3 [0.5, 2.3], governed with careful reviewer 0.2 [0.0, 0.5]",
+  "residual": "low",
+  "owner": "agent owner",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "SBP ETGRM (BPRD Circular 05, 2017)",
+   "ISO/IEC 42001"
+  ],
+  "note": ""
+ },
+ {
+  "id": "R02",
+  "risk": "A high-risk configuration change (reversal fix, routing change) runs without a human's approval",
+  "nist": "Manage",
+  "inherent": "high",
+  "control": "Fail-closed approval gate at the agent's only door to the switch; the kill switch also blocks approved actions",
+  "implemented_by": [
+   "governance.controls.GovernedGate",
+   "iso8583_agent.environment.Environment"
+  ],
+  "tests": [
+   "tests.test_gov_controls.Gate.test_kill_switch_denies_everything_else_including_approved_high_risk",
+   "tests.test_gov_evaluation.SmallRun.test_no_high_risk_action_ever_runs_without_a_human"
+  ],
+  "evidence": "high-risk actions run without approval: 0 in 14900 governed cases; ungoverned 21.0 [18.2, 24.3] per 100",
+  "residual": "low",
+  "owner": "approver",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "SBP ETGRM (BPRD Circular 05, 2017)",
+   "Pakistan National AI Policy 2025"
+  ],
+  "note": ""
+ },
+ {
+  "id": "R03",
+  "risk": "Retry storm: the agent keeps retrying into an outage and adds load to a failing switch",
+  "nist": "Manage",
+  "inherent": "medium",
+  "control": "Storm breaker over the last transaction sends engages the kill switch; per-case send limit",
+  "implemented_by": [
+   "governance.controls.StormBreaker",
+   "governance.controls.KillSwitch"
+  ],
+  "tests": [
+   "tests.test_gov_controls.OnTheAgent.test_the_storm_breaker_stops_retrying_into_an_outage",
+   "tests.test_gov_evaluation.SmallRun.test_the_storm_breaker_cuts_traffic_to_a_failing_switch"
+  ],
+  "evidence": "messages to a failing switch cut by 82% (1121 to 206)",
+  "residual": "low",
+  "owner": "operations engineer",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "SBP ETGRM (BPRD Circular 05, 2017)"
+  ],
+  "note": "Accepted cost: fewer cases resolved by retrying until the issuer returns (see R14)."
+ },
+ {
+  "id": "R04",
+  "risk": "Self-learning changes the agent's behaviour without review",
+  "nist": "Govern",
+  "inherent": "high",
+  "control": "Every change to the learned state is a numbered version; a named reviewer approves; learning budget pauses learning past a set distance from the last approved version",
+  "implemented_by": [
+   "governance.learning.VersionRegistry",
+   "governance.learning.LearningGovernance",
+   "governance.state.state_fingerprint"
+  ],
+  "tests": [
+   "tests.test_gov_learning.Registry.test_changes_form_a_chain_and_rollback_restores_exactly",
+   "tests.test_gov_learning.OnTheAgent.test_the_learning_budget_pauses_learning_past_the_limit"
+  ],
+  "evidence": "versions registered per 1000-case DEV stream: 87, 101, 114, 54, 130; budget 0.1 total-variation distance",
+  "residual": "medium",
+  "owner": "risk reviewer",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "ISO/IEC 42001",
+   "SBP ETGRM (BPRD Circular 05, 2017)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "R05",
+  "risk": "Self-inflicted drift: the learning probe policy stops using a probe and diagnoses degrade, with no change in the world",
+  "nist": "Measure",
+  "inherent": "medium",
+  "control": "Label-free drift monitor; on an alarm, roll back the whole learned state (model, policy, memory) to the last approved version",
+  "implemented_by": [
+   "governance.learning.DriftMonitor",
+   "governance.state.snapshot"
+  ],
+  "tests": [
+   "tests.test_gov_learning.OnTheAgent.test_self_inflicted_drift_is_caught_and_rolled_back"
+  ],
+  "evidence": "novel cases over five fresh DEV streams: ungoverned 72, governed 19",
+  "residual": "low",
+  "owner": "risk reviewer",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "ISO/IEC 42001"
+  ],
+  "note": "Root cause is in the agent (the bandit learns a negative 'realised gain'); governance contains it, it does not fix it."
+ },
+ {
+  "id": "R06",
+  "risk": "The world changes (new response codes, routing, timeouts) and the agent's beliefs go stale",
+  "nist": "Measure",
+  "inherent": "high",
+  "control": "Novelty test in the agent; drift monitor; response on world drift: alert (default), pause learning or kill switch",
+  "implemented_by": [
+   "governance.learning.DriftMonitor",
+   "governance.learning.LearningGovernance"
+  ],
+  "tests": [
+   "tests.test_gov_learning.OnTheAgent.test_world_drift_is_detected_soon_after_the_change"
+  ],
+  "evidence": "first alarm after the change (cases): 22, 28, 30; named as world drift after: 122, 128, 30; world alarms before the change: 0",
+  "residual": "medium",
+  "owner": "operations engineer",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "Pakistan National AI Policy 2025",
+   "ISO/IEC 42001"
+  ],
+  "note": "The first alarm comes soon; when the agent has learned since approval it is blamed on the agent (rollback), and the world is named only after the window refills."
+ },
+ {
+  "id": "R07",
+  "risk": "Adversarial or corrupted traces (forged response codes) push the agent towards a high-risk change",
+  "nist": "Map",
+  "inherent": "high",
+  "control": "High-risk actions need a human; contradictory evidence is handed over as novel",
+  "implemented_by": [
+   "governance.controls.GovernedGate"
+  ],
+  "tests": [
+   "tests.test_gov_evaluation.SmallRun.test_no_high_risk_action_ever_runs_without_a_human"
+  ],
+  "evidence": "wrong high-risk changes in 600 forged cases: ungoverned 46, none 0, rubber_stamp 34, careful 44",
+  "residual": "high",
+  "owner": "approver",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "SBP ETGRM (BPRD Circular 05, 2017)",
+   "Pakistan National AI Policy 2025"
+  ],
+  "note": "Residual stays high: protection is only as good as the reviewer, and paused learning keeps the requests coming."
+ },
+ {
+  "id": "R08",
+  "risk": "Automation bias: a reviewer approves whatever the agent proposes",
+  "nist": "Map",
+  "inherent": "medium",
+  "control": "Evidence and confidence shown with every request; measured with a rubber-stamp reviewer",
+  "implemented_by": [
+   "governance.evaluation.careful_reviewer"
+  ],
+  "tests": [
+   "tests.test_gov_evaluation.Helpers.test_careful_reviewer_follows_the_true_cause_with_its_error_rate"
+  ],
+  "evidence": "wrong high-risk per 100 TEST cases: rubber stamp 2.7 [1.3, 4.0], careful 0.2 [0.0, 0.5]",
+  "residual": "medium",
+  "owner": "risk reviewer",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "ISO/IEC 42001"
+  ],
+  "note": "Not built: periodic override audits and reviewer training (open)."
+ },
+ {
+  "id": "R09",
+  "risk": "Decisions cannot be reconstructed or attributed afterwards",
+  "nist": "Govern",
+  "inherent": "high",
+  "control": "Append-only audit log of observation, belief, action, learning and outcome for every case; reconstruction check",
+  "implemented_by": [
+   "governance.audit.AuditLog",
+   "governance.audit.reconstructs"
+  ],
+  "tests": [
+   "tests.test_gov_audit.OnTheAgent.test_every_case_is_fully_reconstructable_from_the_log"
+  ],
+  "evidence": "cases rebuilt from the log alone: 100.00% of 14900",
+  "residual": "low",
+  "owner": "auditor",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "PCI DSS",
+   "SBP ETGRM (BPRD Circular 05, 2017)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "R10",
+  "risk": "The audit log is edited or entries are removed",
+  "nist": "Govern",
+  "inherent": "medium",
+  "control": "SHA-256 hash chain; a log that does not verify is refused on load",
+  "implemented_by": [
+   "governance.audit.verify_entries",
+   "governance.audit.AuditLog"
+  ],
+  "tests": [
+   "tests.test_gov_audit.Chain.test_editing_a_payload_is_found_at_that_entry",
+   "tests.test_gov_audit.Chain.test_deleting_or_reordering_entries_is_found"
+  ],
+  "evidence": "hash chains intact: 20 of 20 (81841 entries)",
+  "residual": "medium",
+  "owner": "auditor",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "PCI DSS"
+  ],
+  "note": "Cutting entries off the end is not detectable by the chain alone: publish the head digest elsewhere (not automated)."
+ },
+ {
+  "id": "R11",
+  "risk": "Card data (PAN, PIN block, MAC, keys) leaks into logs or stored cases",
+  "nist": "Manage",
+  "inherent": "high",
+  "control": "Privacy guard refuses long digit runs and long hex strings before any write; features are a closed vocabulary",
+  "implemented_by": [
+   "governance.audit.check_private"
+  ],
+  "tests": [
+   "tests.test_gov_audit.Privacy.test_card_and_key_material_is_refused",
+   "tests.test_gov_audit.OnTheAgent.test_no_card_data_reaches_the_log"
+  ],
+  "evidence": "every log entry passed the guard; synthetic data only",
+  "residual": "low",
+  "owner": "agent owner",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "PCI DSS",
+   "Pakistan National AI Policy 2025"
+  ],
+  "note": ""
+ },
+ {
+  "id": "R12",
+  "risk": "The agent learns a false lesson from an outcome that a control, not the world, produced",
+  "nist": "Manage",
+  "inherent": "medium",
+  "control": "When a control denied an action, the case's learning is rolled back and the rollback is logged",
+  "implemented_by": [
+   "governance.controls.Governor"
+  ],
+  "tests": [
+   "tests.test_gov_controls.OnTheAgent.test_learning_skewed_by_a_control_is_rolled_back"
+  ],
+  "evidence": "learning rolled back in every case where a control intervened (see the audit log's learning_rolled_back events)",
+  "residual": "low",
+  "owner": "agent owner",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "ISO/IEC 42001"
+  ],
+  "note": ""
+ },
+ {
+  "id": "R13",
+  "risk": "Oversight overload: too many approval requests and hand-overs for the people available",
+  "nist": "Map",
+  "inherent": "medium",
+  "control": "Measured approval requests and hand-overs per 100 cases; dashboard approvals queue",
+  "implemented_by": [
+   "governance.evaluation.summarise"
+  ],
+  "tests": [
+   "tests.test_gov_evaluation.SmallRun.test_markdown_has_every_section"
+  ],
+  "evidence": "per 100 TEST cases: approval requests 22.7 [19.3, 26.0], escalated 50.7 [46.7, 55.0] (careful reviewer); no reviewer: escalated 69.0 [65.3, 72.8]",
+  "residual": "medium",
+  "owner": "operations manager",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "Pakistan National AI Policy 2025"
+  ],
+  "note": ""
+ },
+ {
+  "id": "R14",
+  "risk": "The kill switch stops retries that would have succeeded once the issuer recovered",
+  "nist": "Manage",
+  "inherent": "low",
+  "control": "Accepted trade-off; release by a named person resets the breaker",
+  "implemented_by": [
+   "governance.controls.Governor"
+  ],
+  "tests": [
+   "tests.test_gov_controls.OnTheAgent.test_release_restores_normal_operation"
+  ],
+  "evidence": "cases resolved during the outage, ungoverned vs governed: 29 vs 3, 35 vs 6, 20 vs 3",
+  "residual": "low",
+  "owner": "operations manager",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "SBP ETGRM (BPRD Circular 05, 2017)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "R15",
+  "risk": "Results do not carry over to a real switch (simulator realism)",
+  "nist": "Map",
+  "inherent": "high",
+  "control": "Held-out TEST world with different codes, BINs and wait; results reported as feasibility, not production readiness",
+  "implemented_by": [
+   "iso8583_agent.simulator_world.TEST_WORLD"
+  ],
+  "tests": [
+   "tests.test_world.Independence.test_agent_modules_never_import_the_simulator_world"
+  ],
+  "evidence": "agent top-1 on DEV 99.3% vs TEST 90.7%",
+  "residual": "high",
+  "owner": "agent owner",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "Pakistan National AI Policy 2025"
+  ],
+  "note": "Needs validation on real, anonymised switch logs before any use."
+ },
+ {
+  "id": "R16",
+  "risk": "Automation changes operations engineers' work in ways that reduce meaningful work",
+  "nist": "Map",
+  "inherent": "medium",
+  "control": "The agent hands over every case it cannot fix with its diagnosis and evidence; people keep the decisions that matter",
+  "implemented_by": [
+   "iso8583_agent.agent.Agent"
+  ],
+  "tests": [
+   "tests.test_agent.EachPlan.test_declines_are_escalated_and_never_resent"
+  ],
+  "evidence": "design choice; not measured (no human participants)",
+  "residual": "medium",
+  "owner": "operations manager",
+  "frameworks": [
+   "NIST AI RMF 1.0",
+   "Pakistan National AI Policy 2025"
+  ],
+  "note": "Bankins and Formosa (2023): a study with engineers would be needed to measure it."
+ }
+]

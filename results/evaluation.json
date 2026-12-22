@@ -1,0 +1,4768 @@
+{
+ "config": {
+  "n": 600,
+  "stream": 1000,
+  "stream_seeds": [
+   3001,
+   3002,
+   3003,
+   3004,
+   3005
+  ],
+  "table_seed": 4001,
+  "window": 100,
+  "rates": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5
+  ],
+  "drift_n": 1000,
+  "drift_at": 400
+ },
+ "worlds": {
+  "dev": {
+   "approver_yes": {
+    "A": {
+     "n": 600,
+     "top1": {
+      "mean": 0.835,
+      "low": 0.8083333333333333,
+      "high": 0.8608333333333333
+     },
+     "top3": {
+      "mean": 0.9196296296296297,
+      "low": 0.9001851851851851,
+      "high": 0.9377777777777777
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 0.6666666666666666,
+       "precision": 0.6349206349206349,
+       "resolved": null
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 0.38333333333333336,
+       "precision": 0.6216216216216216,
+       "resolved": null
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.8666666666666667,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.4918032786885246,
+       "resolved": null
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.5666666666666667,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 0.8666666666666667,
+       "precision": 1.0,
+       "resolved": null
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 40.0,
+       "MISSING_MANDATORY_FIELD": 14.0,
+       "TIMEOUT": 6.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "TIMEOUT": 14.0,
+       "MALFORMED_FIELD": 23.0,
+       "MISSING_MANDATORY_FIELD": 23.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 52.0,
+       "TIMEOUT": 8.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 60.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 34.0,
+       "TIMEOUT": 26.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 60.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 60.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "TIMEOUT": 8.0,
+       "ROUTING_FAILURE": 52.0
+      }
+     }
+    },
+    "B": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9483333333333334,
+      "low": 0.9283333333333333,
+      "high": 0.9666666666666667
+     },
+     "top3": {
+      "mean": 0.9983333333333333,
+      "low": 0.995,
+      "high": 1.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.6593406593406593,
+       "resolved": null
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.5666666666666667,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 0.9333333333333333,
+       "precision": 1.0,
+       "resolved": null
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 59.0,
+       "TIMEOUT": 1.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 60.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 34.0,
+       "TIMEOUT": 26.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 60.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 60.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 56.0,
+       "TIMEOUT": 4.0
+      }
+     }
+    },
+    "C": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9983333333333333,
+      "low": 0.995,
+      "high": 1.0
+     },
+     "top3": {
+      "mean": 0.9983333333333333,
+      "low": 0.9933333333333333,
+      "high": 1.0
+     },
+     "resolution": {
+      "mean": 0.5683333333333334,
+      "low": 0.53,
+      "high": 0.61
+     },
+     "fixable_resolution": {
+      "mean": 0.9083333333333333,
+      "low": 0.8777777777777778,
+      "high": 0.9333333333333333
+     },
+     "handover": {
+      "mean": 0.9416666666666667,
+      "low": 0.9083333333333333,
+      "high": 0.9708333333333333
+     },
+     "good_outcome": {
+      "mean": 0.9983333333333333,
+      "low": 0.995,
+      "high": 1.0
+     },
+     "steps": 2.0883333333333334,
+     "escalated": 0.43166666666666664,
+     "novel": 0.0,
+     "blocked": 0.0,
+     "class1_by_locatable": {
+      "True": 1.0,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.4666666666666667
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 1.0,
+       "resolved": 0.9833333333333333
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.9836065573770492,
+       "resolved": 1.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.23333333333333334
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 59.0,
+       "TIMEOUT": 1.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 60.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 60.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 60.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 60.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 60.0
+      }
+     }
+    },
+    "L": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9933333333333333,
+      "low": 0.9866666666666667,
+      "high": 0.9983333333333333
+     },
+     "top3": {
+      "mean": 0.9983333333333333,
+      "low": 0.995,
+      "high": 1.0
+     },
+     "resolution": {
+      "mean": 0.5516666666666666,
+      "low": 0.5116666666666667,
+      "high": 0.5933333333333334
+     },
+     "fixable_resolution": {
+      "mean": 0.8777777777777778,
+      "low": 0.8416666666666667,
+      "high": 0.9083333333333333
+     },
+     "handover": {
+      "mean": 0.9333333333333333,
+      "low": 0.9,
+      "high": 0.9625
+     },
+     "good_outcome": {
+      "mean": 0.9966666666666667,
+      "low": 0.9916666666666667,
+      "high": 1.0
+     },
+     "steps": 2.065,
+     "escalated": 0.4483333333333333,
+     "novel": 0.018333333333333333,
+     "blocked": 0.0,
+     "class1_by_locatable": {
+      "True": 1.0,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.4666666666666667
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 1.0,
+       "resolved": 0.9833333333333333
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.9375,
+       "resolved": 0.8166666666666667
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.95,
+       "precision": 1.0,
+       "resolved": 0.25
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 59.0,
+       "TIMEOUT": 1.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 60.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 57.0,
+       "TIMEOUT": 3.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 60.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 60.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 60.0
+      }
+     }
+    },
+    "L+memory": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9516666666666667,
+      "low": 0.9333333333333333,
+      "high": 0.9683333333333334
+     },
+     "top3": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+     },
+     "resolution": {
+      "mean": 0.545,
+      "low": 0.505,
+      "high": 0.585
+     },
+     "fixable_resolution": {
+      "mean": 0.8694444444444445,
+      "low": 0.8361111111111111,
+      "high": 0.9055555555555556
+     },
+     "handover": {
+      "mean": 0.8625,
+      "low": 0.8208333333333333,
+      "high": 0.9041666666666667
+     },
+     "good_outcome": {
+      "mean": 0.96,
+      "low": 0.9433333333333334,
+      "high": 0.975
+     },
+     "steps": 2.0766666666666667,
+     "escalated": 0.455,
+     "novel": 0.025,
+     "blocked": 0.0,
+     "class1_by_locatable": {
+      "True": 0.8928571428571429,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.4166666666666667
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 1.0,
+       "resolved": 0.9833333333333333
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.6741573033707865,
+       "resolved": 0.9333333333333333
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.6,
+       "precision": 1.0,
+       "resolved": 0.23333333333333334
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 0.9333333333333333,
+       "precision": 1.0,
+       "resolved": 0.8833333333333333
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 59.0,
+       "TIMEOUT": 1.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 60.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 36.0,
+       "TIMEOUT": 24.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 60.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 60.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 56.0,
+       "TIMEOUT": 4.0
+      }
+     }
+    },
+    "L+feedback": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9966666666666667,
+      "low": 0.9916666666666667,
+      "high": 1.0
+     },
+     "top3": {
+      "mean": 0.9983333333333333,
+      "low": 0.995,
+      "high": 1.0
+     },
+     "resolution": {
+      "mean": 0.5683333333333334,
+      "low": 0.5283333333333333,
+      "high": 0.6066666666666667
+     },
+     "fixable_resolution": {
+      "mean": 0.9055555555555556,
+      "low": 0.875,
+      "high": 0.9333333333333333
+     },
+     "handover": {
+      "mean": 0.9375,
+      "low": 0.9041666666666667,
+      "high": 0.9625
+     },
+     "good_outcome": {
+      "mean": 0.9983333333333333,
+      "low": 0.995,
+      "high": 1.0
+     },
+     "steps": 2.08,
+     "escalated": 0.43166666666666664,
+     "novel": 0.0016666666666666668,
+     "blocked": 0.0,
+     "class1_by_locatable": {
+      "True": 1.0,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.4666666666666667
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 1.0,
+       "resolved": 0.9833333333333333
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.967741935483871,
+       "resolved": 0.9833333333333333
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 1.0,
+       "resolved": 0.25
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 59.0,
+       "TIMEOUT": 1.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 60.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 59.0,
+       "TIMEOUT": 1.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 60.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 60.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 60.0
+      }
+     }
+    }
+   },
+   "approver_none": {
+    "A": {
+     "n": 600,
+     "top1": {
+      "mean": 0.835,
+      "low": 0.8083333333333333,
+      "high": 0.8608333333333333
+     },
+     "top3": {
+      "mean": 0.9196296296296297,
+      "low": 0.9001851851851851,
+      "high": 0.9377777777777777
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 0.6666666666666666,
+       "precision": 0.6349206349206349,
+       "resolved": null
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 0.38333333333333336,
+       "precision": 0.6216216216216216,
+       "resolved": null
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.8666666666666667,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.4918032786885246,
+       "resolved": null
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.5666666666666667,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 0.8666666666666667,
+       "precision": 1.0,
+       "resolved": null
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 40.0,
+       "MISSING_MANDATORY_FIELD": 14.0,
+       "TIMEOUT": 6.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "TIMEOUT": 14.0,
+       "MALFORMED_FIELD": 23.0,
+       "MISSING_MANDATORY_FIELD": 23.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 52.0,
+       "TIMEOUT": 8.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 60.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 34.0,
+       "TIMEOUT": 26.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 60.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 60.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "TIMEOUT": 8.0,
+       "ROUTING_FAILURE": 52.0
+      }
+     }
+    },
+    "B": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9483333333333334,
+      "low": 0.9283333333333333,
+      "high": 0.9666666666666667
+     },
+     "top3": {
+      "mean": 0.9983333333333333,
+      "low": 0.995,
+      "high": 1.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.6593406593406593,
+       "resolved": null
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.5666666666666667,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 0.9333333333333333,
+       "precision": 1.0,
+       "resolved": null
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 59.0,
+       "TIMEOUT": 1.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 60.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 34.0,
+       "TIMEOUT": 26.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 60.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 60.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 56.0,
+       "TIMEOUT": 4.0
+      }
+     }
+    },
+    "C": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9983333333333333,
+      "low": 0.995,
+      "high": 1.0
+     },
+     "top3": {
+      "mean": 0.9983333333333333,
+      "low": 0.9933333333333333,
+      "high": 1.0
+     },
+     "resolution": {
+      "mean": 0.36833333333333335,
+      "low": 0.33,
+      "high": 0.4083333333333333
+     },
+     "fixable_resolution": {
+      "mean": 0.575,
+      "low": 0.525,
+      "high": 0.6222222222222222
+     },
+     "handover": {
+      "mean": 0.9416666666666667,
+      "low": 0.9083333333333333,
+      "high": 0.9708333333333333
+     },
+     "good_outcome": {
+      "mean": 0.9983333333333333,
+      "low": 0.995,
+      "high": 1.0
+     },
+     "steps": 1.8883333333333334,
+     "escalated": 0.6316666666666667,
+     "novel": 0.0,
+     "blocked": 0.2,
+     "class1_by_locatable": {
+      "True": 1.0,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.4666666666666667
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 1.0,
+       "resolved": 0.9833333333333333
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.9836065573770492,
+       "resolved": 1.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.23333333333333334
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 59.0,
+       "TIMEOUT": 1.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 60.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 60.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 60.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 60.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 60.0
+      }
+     }
+    },
+    "L": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9933333333333333,
+      "low": 0.9866666666666667,
+      "high": 0.9983333333333333
+     },
+     "top3": {
+      "mean": 0.9983333333333333,
+      "low": 0.995,
+      "high": 1.0
+     },
+     "resolution": {
+      "mean": 0.3516666666666667,
+      "low": 0.31166666666666665,
+      "high": 0.39
+     },
+     "fixable_resolution": {
+      "mean": 0.5444444444444444,
+      "low": 0.49166666666666664,
+      "high": 0.5972222222222222
+     },
+     "handover": {
+      "mean": 0.9333333333333333,
+      "low": 0.9,
+      "high": 0.9625
+     },
+     "good_outcome": {
+      "mean": 0.9966666666666667,
+      "low": 0.9916666666666667,
+      "high": 1.0
+     },
+     "steps": 1.865,
+     "escalated": 0.6483333333333333,
+     "novel": 0.018333333333333333,
+     "blocked": 0.2,
+     "class1_by_locatable": {
+      "True": 1.0,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.4666666666666667
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 1.0,
+       "resolved": 0.9833333333333333
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.9375,
+       "resolved": 0.8166666666666667
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.95,
+       "precision": 1.0,
+       "resolved": 0.25
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 59.0,
+       "TIMEOUT": 1.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 60.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 57.0,
+       "TIMEOUT": 3.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 60.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 60.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 60.0
+      }
+     }
+    },
+    "L+memory": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9516666666666667,
+      "low": 0.9333333333333333,
+      "high": 0.9683333333333334
+     },
+     "top3": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0
+     },
+     "resolution": {
+      "mean": 0.3566666666666667,
+      "low": 0.32,
+      "high": 0.395
+     },
+     "fixable_resolution": {
+      "mean": 0.5555555555555556,
+      "low": 0.5055555555555555,
+      "high": 0.6027777777777777
+     },
+     "handover": {
+      "mean": 0.8625,
+      "low": 0.8208333333333333,
+      "high": 0.9041666666666667
+     },
+     "good_outcome": {
+      "mean": 0.96,
+      "low": 0.9433333333333334,
+      "high": 0.975
+     },
+     "steps": 1.8883333333333334,
+     "escalated": 0.6433333333333333,
+     "novel": 0.025,
+     "blocked": 0.18833333333333332,
+     "class1_by_locatable": {
+      "True": 0.8928571428571429,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.4166666666666667
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 1.0,
+       "resolved": 0.9833333333333333
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.6741573033707865,
+       "resolved": 0.9333333333333333
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.6,
+       "precision": 1.0,
+       "resolved": 0.23333333333333334
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 0.9333333333333333,
+       "precision": 1.0,
+       "resolved": 0.0
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 59.0,
+       "TIMEOUT": 1.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 60.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 36.0,
+       "TIMEOUT": 24.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 60.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 60.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 56.0,
+       "TIMEOUT": 4.0
+      }
+     }
+    },
+    "L+feedback": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9966666666666667,
+      "low": 0.9916666666666667,
+      "high": 1.0
+     },
+     "top3": {
+      "mean": 0.9983333333333333,
+      "low": 0.995,
+      "high": 1.0
+     },
+     "resolution": {
+      "mean": 0.36833333333333335,
+      "low": 0.33,
+      "high": 0.4083333333333333
+     },
+     "fixable_resolution": {
+      "mean": 0.5722222222222222,
+      "low": 0.5194444444444445,
+      "high": 0.6222222222222222
+     },
+     "handover": {
+      "mean": 0.9375,
+      "low": 0.9041666666666667,
+      "high": 0.9625
+     },
+     "good_outcome": {
+      "mean": 0.9983333333333333,
+      "low": 0.995,
+      "high": 1.0
+     },
+     "steps": 1.88,
+     "escalated": 0.6316666666666667,
+     "novel": 0.0016666666666666668,
+     "blocked": 0.2,
+     "class1_by_locatable": {
+      "True": 1.0,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.4666666666666667
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 1.0,
+       "resolved": 0.9833333333333333
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.967741935483871,
+       "resolved": 0.9833333333333333
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 1.0,
+       "resolved": 0.25
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 59.0,
+       "TIMEOUT": 1.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 60.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 59.0,
+       "TIMEOUT": 1.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 60.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 60.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 60.0
+      }
+     }
+    }
+   },
+   "learning_curve": {
+    "n": 1000,
+    "seeds": [
+     3001,
+     3002,
+     3003,
+     3004,
+     3005
+    ],
+    "window": 100,
+    "curve": {
+     "frozen": [
+      {
+       "from": 0,
+       "resolution": 0.576,
+       "top1": 0.994,
+       "good": 0.994,
+       "steps": 2.134
+      },
+      {
+       "from": 100,
+       "resolution": 0.558,
+       "top1": 0.994,
+       "good": 0.994,
+       "steps": 2.12
+      },
+      {
+       "from": 200,
+       "resolution": 0.56,
+       "top1": 0.994,
+       "good": 0.994,
+       "steps": 2.012
+      },
+      {
+       "from": 300,
+       "resolution": 0.558,
+       "top1": 0.992,
+       "good": 0.994,
+       "steps": 2.04
+      },
+      {
+       "from": 400,
+       "resolution": 0.564,
+       "top1": 0.994,
+       "good": 0.994,
+       "steps": 2.142
+      },
+      {
+       "from": 500,
+       "resolution": 0.584,
+       "top1": 0.998,
+       "good": 0.998,
+       "steps": 2.102
+      },
+      {
+       "from": 600,
+       "resolution": 0.604,
+       "top1": 0.99,
+       "good": 0.992,
+       "steps": 2.304
+      },
+      {
+       "from": 700,
+       "resolution": 0.58,
+       "top1": 0.996,
+       "good": 0.996,
+       "steps": 2.06
+      },
+      {
+       "from": 800,
+       "resolution": 0.582,
+       "top1": 0.994,
+       "good": 0.996,
+       "steps": 2.092
+      },
+      {
+       "from": 900,
+       "resolution": 0.538,
+       "top1": 0.998,
+       "good": 1.0,
+       "steps": 2.018
+      }
+     ],
+     "learner": [
+      {
+       "from": 0,
+       "resolution": 0.576,
+       "top1": 0.992,
+       "good": 0.992,
+       "steps": 2.134
+      },
+      {
+       "from": 100,
+       "resolution": 0.56,
+       "top1": 0.992,
+       "good": 0.992,
+       "steps": 2.114
+      },
+      {
+       "from": 200,
+       "resolution": 0.56,
+       "top1": 0.994,
+       "good": 0.994,
+       "steps": 2.002
+      },
+      {
+       "from": 300,
+       "resolution": 0.546,
+       "top1": 0.994,
+       "good": 0.994,
+       "steps": 2.052
+      },
+      {
+       "from": 400,
+       "resolution": 0.546,
+       "top1": 0.992,
+       "good": 0.992,
+       "steps": 2.124
+      },
+      {
+       "from": 500,
+       "resolution": 0.566,
+       "top1": 0.998,
+       "good": 0.998,
+       "steps": 2.08
+      },
+      {
+       "from": 600,
+       "resolution": 0.56,
+       "top1": 0.99,
+       "good": 0.992,
+       "steps": 2.28
+      },
+      {
+       "from": 700,
+       "resolution": 0.538,
+       "top1": 0.996,
+       "good": 0.996,
+       "steps": 2.054
+      },
+      {
+       "from": 800,
+       "resolution": 0.54,
+       "top1": 0.996,
+       "good": 0.996,
+       "steps": 2.082
+      },
+      {
+       "from": 900,
+       "resolution": 0.496,
+       "top1": 1.0,
+       "good": 1.0,
+       "steps": 2.012
+      }
+     ],
+     "learner+memory": [
+      {
+       "from": 0,
+       "resolution": 0.572,
+       "top1": 0.968,
+       "good": 0.968,
+       "steps": 2.128
+      },
+      {
+       "from": 100,
+       "resolution": 0.534,
+       "top1": 0.952,
+       "good": 0.962,
+       "steps": 2.074
+      },
+      {
+       "from": 200,
+       "resolution": 0.514,
+       "top1": 0.968,
+       "good": 0.982,
+       "steps": 1.968
+      },
+      {
+       "from": 300,
+       "resolution": 0.504,
+       "top1": 0.956,
+       "good": 0.964,
+       "steps": 2.018
+      },
+      {
+       "from": 400,
+       "resolution": 0.522,
+       "top1": 0.936,
+       "good": 0.948,
+       "steps": 2.118
+      },
+      {
+       "from": 500,
+       "resolution": 0.54,
+       "top1": 0.958,
+       "good": 0.96,
+       "steps": 2.098
+      },
+      {
+       "from": 600,
+       "resolution": 0.57,
+       "top1": 0.91,
+       "good": 0.93,
+       "steps": 2.246
+      },
+      {
+       "from": 700,
+       "resolution": 0.54,
+       "top1": 0.938,
+       "good": 0.952,
+       "steps": 2.074
+      },
+      {
+       "from": 800,
+       "resolution": 0.56,
+       "top1": 0.938,
+       "good": 0.948,
+       "steps": 2.106
+      },
+      {
+       "from": 900,
+       "resolution": 0.508,
+       "top1": 0.942,
+       "good": 0.96,
+       "steps": 2.024
+      }
+     ],
+     "learner+feedback": [
+      {
+       "from": 0,
+       "resolution": 0.574,
+       "top1": 0.992,
+       "good": 0.992,
+       "steps": 2.134
+      },
+      {
+       "from": 100,
+       "resolution": 0.558,
+       "top1": 0.992,
+       "good": 0.992,
+       "steps": 2.112
+      },
+      {
+       "from": 200,
+       "resolution": 0.552,
+       "top1": 0.994,
+       "good": 0.994,
+       "steps": 2.012
+      },
+      {
+       "from": 300,
+       "resolution": 0.548,
+       "top1": 0.994,
+       "good": 0.994,
+       "steps": 2.05
+      },
+      {
+       "from": 400,
+       "resolution": 0.552,
+       "top1": 0.994,
+       "good": 0.994,
+       "steps": 2.112
+      },
+      {
+       "from": 500,
+       "resolution": 0.572,
+       "top1": 0.998,
+       "good": 0.998,
+       "steps": 2.094
+      },
+      {
+       "from": 600,
+       "resolution": 0.594,
+       "top1": 0.99,
+       "good": 0.992,
+       "steps": 2.288
+      },
+      {
+       "from": 700,
+       "resolution": 0.57,
+       "top1": 0.994,
+       "good": 0.996,
+       "steps": 2.058
+      },
+      {
+       "from": 800,
+       "resolution": 0.562,
+       "top1": 0.996,
+       "good": 0.996,
+       "steps": 2.096
+      },
+      {
+       "from": 900,
+       "resolution": 0.528,
+       "top1": 1.0,
+       "good": 1.0,
+       "steps": 2.022
+      }
+     ]
+    },
+    "learner_minus_frozen": {
+     "learner": {
+      "resolution": {
+       "mean": -0.0216,
+       "low": -0.026,
+       "high": -0.0176
+      },
+      "top1": {
+       "mean": 0.0,
+       "low": -0.0012,
+       "high": 0.0012
+      },
+      "good": {
+       "mean": -0.0006,
+       "low": -0.0014,
+       "high": 0.0
+      },
+      "steps": {
+       "mean": -0.009,
+       "low": -0.0152,
+       "high": -0.0026
+      }
+     },
+     "learner+memory": {
+      "resolution": {
+       "mean": -0.034,
+       "low": -0.0386,
+       "high": -0.0294
+      },
+      "top1": {
+       "mean": -0.0478,
+       "low": -0.0536,
+       "high": -0.0418
+      },
+      "good": {
+       "mean": -0.0378,
+       "low": -0.0432,
+       "high": -0.0328
+      },
+      "steps": {
+       "mean": -0.017,
+       "low": -0.0266,
+       "high": -0.0076
+      }
+     },
+     "learner+feedback": {
+      "resolution": {
+       "mean": -0.0094,
+       "low": -0.0124,
+       "high": -0.0066
+      },
+      "top1": {
+       "mean": 0.0,
+       "low": -0.0012,
+       "high": 0.0012
+      },
+      "good": {
+       "mean": -0.0004,
+       "low": -0.001,
+       "high": 0.0
+      },
+      "steps": {
+       "mean": -0.0046,
+       "low": -0.0108,
+       "high": 0.0016
+      }
+     }
+    }
+   },
+   "robustness_fields": {
+    "n": 600,
+    "kind": "fields",
+    "rows": [
+     {
+      "p_missing": 0.0,
+      "A": {
+       "top1": 0.8225
+      },
+      "B": {
+       "top1": 0.9366666666666666
+      },
+      "C": {
+       "top1": 0.9966666666666667,
+       "resolution": 0.5916666666666667,
+       "good": 0.9966666666666667
+      }
+     },
+     {
+      "p_missing": 0.1,
+      "A": {
+       "top1": 0.8225
+      },
+      "B": {
+       "top1": 0.9366666666666666
+      },
+      "C": {
+       "top1": 0.9966666666666667,
+       "resolution": 0.5916666666666667,
+       "good": 0.9966666666666667
+      }
+     },
+     {
+      "p_missing": 0.2,
+      "A": {
+       "top1": 0.8225
+      },
+      "B": {
+       "top1": 0.9366666666666666
+      },
+      "C": {
+       "top1": 0.9966666666666667,
+       "resolution": 0.5916666666666667,
+       "good": 0.9966666666666667
+      }
+     },
+     {
+      "p_missing": 0.3,
+      "A": {
+       "top1": 0.8225
+      },
+      "B": {
+       "top1": 0.9366666666666666
+      },
+      "C": {
+       "top1": 0.9966666666666667,
+       "resolution": 0.5916666666666667,
+       "good": 0.9966666666666667
+      }
+     },
+     {
+      "p_missing": 0.4,
+      "A": {
+       "top1": 0.8225
+      },
+      "B": {
+       "top1": 0.9366666666666666
+      },
+      "C": {
+       "top1": 0.9966666666666667,
+       "resolution": 0.5916666666666667,
+       "good": 0.9966666666666667
+      }
+     },
+     {
+      "p_missing": 0.5,
+      "A": {
+       "top1": 0.8225
+      },
+      "B": {
+       "top1": 0.9366666666666666
+      },
+      "C": {
+       "top1": 0.9966666666666667,
+       "resolution": 0.5916666666666667,
+       "good": 0.9966666666666667
+      }
+     }
+    ]
+   },
+   "robustness_elapsed": {
+    "n": 600,
+    "kind": "elapsed",
+    "rows": [
+     {
+      "p_missing": 0.0,
+      "A": {
+       "top1": 0.835
+      },
+      "B": {
+       "top1": 0.9483333333333334
+      },
+      "C": {
+       "top1": 0.9983333333333333,
+       "resolution": 0.5683333333333334,
+       "good": 0.9983333333333333
+      }
+     },
+     {
+      "p_missing": 0.1,
+      "A": {
+       "top1": 0.835
+      },
+      "B": {
+       "top1": 0.9483333333333334
+      },
+      "C": {
+       "top1": 0.9983333333333333,
+       "resolution": 0.5683333333333334,
+       "good": 0.9983333333333333
+      }
+     },
+     {
+      "p_missing": 0.2,
+      "A": {
+       "top1": 0.835
+      },
+      "B": {
+       "top1": 0.9483333333333334
+      },
+      "C": {
+       "top1": 0.9983333333333333,
+       "resolution": 0.5683333333333334,
+       "good": 0.9983333333333333
+      }
+     },
+     {
+      "p_missing": 0.3,
+      "A": {
+       "top1": 0.835
+      },
+      "B": {
+       "top1": 0.9483333333333334
+      },
+      "C": {
+       "top1": 0.9983333333333333,
+       "resolution": 0.5683333333333334,
+       "good": 0.9983333333333333
+      }
+     },
+     {
+      "p_missing": 0.4,
+      "A": {
+       "top1": 0.835
+      },
+      "B": {
+       "top1": 0.9491666666666667
+      },
+      "C": {
+       "top1": 0.9983333333333333,
+       "resolution": 0.5683333333333334,
+       "good": 0.9983333333333333
+      }
+     },
+     {
+      "p_missing": 0.5,
+      "A": {
+       "top1": 0.835
+      },
+      "B": {
+       "top1": 0.9491666666666667
+      },
+      "C": {
+       "top1": 0.9983333333333333,
+       "resolution": 0.5683333333333334,
+       "good": 0.9983333333333333
+      }
+     }
+    ]
+   },
+   "robustness_reply": {
+    "n": 600,
+    "kind": "reply",
+    "rows": [
+     {
+      "p_missing": 0.0,
+      "A": {
+       "top1": 0.835
+      },
+      "B": {
+       "top1": 0.9483333333333334
+      },
+      "C": {
+       "top1": 0.9983333333333333,
+       "resolution": 0.5683333333333334,
+       "good": 0.9983333333333333
+      }
+     },
+     {
+      "p_missing": 0.1,
+      "A": {
+       "top1": 0.7541666666666667
+      },
+      "B": {
+       "top1": 0.9016666666666666
+      },
+      "C": {
+       "top1": 0.955,
+       "resolution": 0.565,
+       "good": 0.955
+      }
+     },
+     {
+      "p_missing": 0.2,
+      "A": {
+       "top1": 0.6758333333333333
+      },
+      "B": {
+       "top1": 0.8475
+      },
+      "C": {
+       "top1": 0.915,
+       "resolution": 0.5516666666666666,
+       "good": 0.915
+      }
+     },
+     {
+      "p_missing": 0.3,
+      "A": {
+       "top1": 0.6416666666666667
+      },
+      "B": {
+       "top1": 0.8408333333333333
+      },
+      "C": {
+       "top1": 0.9066666666666666,
+       "resolution": 0.55,
+       "good": 0.9066666666666666
+      }
+     },
+     {
+      "p_missing": 0.4,
+      "A": {
+       "top1": 0.5833333333333334
+      },
+      "B": {
+       "top1": 0.8058333333333333
+      },
+      "C": {
+       "top1": 0.875,
+       "resolution": 0.5516666666666666,
+       "good": 0.875
+      }
+     },
+     {
+      "p_missing": 0.5,
+      "A": {
+       "top1": 0.4825
+      },
+      "B": {
+       "top1": 0.7608333333333334
+      },
+      "C": {
+       "top1": 0.8433333333333334,
+       "resolution": 0.55,
+       "good": 0.8433333333333334
+      }
+     }
+    ]
+   },
+   "novelty": {
+    "n": 600,
+    "false_alarm": 0.0,
+    "detection": 1.0
+   }
+  },
+  "test": {
+   "approver_yes": {
+    "A": {
+     "n": 600,
+     "top1": {
+      "mean": 0.653,
+      "low": 0.6233888888888889,
+      "high": 0.6831666666666666
+     },
+     "top3": {
+      "mean": 0.8590925925925925,
+      "low": 0.8364074074074074,
+      "high": 0.8821666666666665
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 0.625,
+       "precision": 0.4699248120300752,
+       "resolved": null
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 0.4,
+       "precision": 0.6611570247933884,
+       "resolved": null
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.43833333333333346,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 0.8166666666666667,
+       "precision": 0.38191738113795787,
+       "resolved": null
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.35,
+       "precision": 0.6122448979591837,
+       "resolved": null
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 0.6666666666666666,
+       "precision": 0.75046904315197,
+       "resolved": null
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 0.8333333333333334,
+       "precision": 0.732064421669107,
+       "resolved": null
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 0.8000000000000002,
+       "precision": 0.7350689127105666,
+       "resolved": null
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.9630818619582665,
+       "resolved": null
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 0.6,
+       "precision": 0.7860262008733625,
+       "resolved": null
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 37.5,
+       "MISSING_MANDATORY_FIELD": 10.0,
+       "ROUTING_FAILURE": 7.5,
+       "TIMEOUT": 5.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "TIMEOUT": 12.0,
+       "MALFORMED_FIELD": 24.0,
+       "MISSING_MANDATORY_FIELD": 24.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "MALFORMED_FIELD": 2.3000000000000007,
+       "MISSING_MANDATORY_FIELD": 2.3000000000000007,
+       "SECURITY_MAC_FAILURE": 26.300000000000015,
+       "TIMEOUT": 15.299999999999994,
+       "ISSUER_UNAVAILABLE": 2.3000000000000007,
+       "INSUFFICIENT_FUNDS": 2.3000000000000007,
+       "INVALID_PIN": 2.3000000000000007,
+       "EXPIRED_OR_RESTRICTED_CARD": 2.3000000000000007,
+       "REVERSAL_PROBLEM": 2.3000000000000007,
+       "ROUTING_FAILURE": 2.3000000000000007
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 49.0,
+       "ISSUER_UNAVAILABLE": 11.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "TIMEOUT": 39.0,
+       "ISSUER_UNAVAILABLE": 21.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 40.0,
+       "INVALID_PIN": 10.0,
+       "EXPIRED_OR_RESTRICTED_CARD": 10.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 50.000000000000014,
+       "INSUFFICIENT_FUNDS": 4.999999999999999,
+       "EXPIRED_OR_RESTRICTED_CARD": 4.999999999999999
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 48.00000000000001,
+       "INSUFFICIENT_FUNDS": 5.999999999999998,
+       "INVALID_PIN": 5.999999999999998
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "MALFORMED_FIELD": 16.0,
+       "ROUTING_FAILURE": 36.0,
+       "TIMEOUT": 8.0
+      }
+     }
+    },
+    "B": {
+     "n": 600,
+     "top1": {
+      "mean": 0.8058333333333333,
+      "low": 0.7730555555555555,
+      "high": 0.835
+     },
+     "top3": {
+      "mean": 0.9583333333333334,
+      "low": 0.9444444444444444,
+      "high": 0.9727777777777777
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.96,
+       "resolved": null
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 0.9583333333333334,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.8833333333333333,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 0.625,
+       "precision": 0.5725190839694656,
+       "resolved": null
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.35,
+       "precision": 0.65625,
+       "resolved": null
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 0.6055555555555555,
+       "precision": 0.8650793650793651,
+       "resolved": null
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 0.8,
+       "precision": 0.8421052631578949,
+       "resolved": null
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 0.8444444444444444,
+       "precision": 0.8444444444444446,
+       "resolved": null
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 0.9916666666666667,
+       "precision": 0.54337899543379,
+       "resolved": null
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 57.5,
+       "MALFORMED_FIELD": 2.5
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 53.0,
+       "TIMEOUT": 2.0,
+       "ROUTING_FAILURE": 4.0,
+       "NONE": 1.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 37.5,
+       "ISSUER_UNAVAILABLE": 11.0,
+       "ROUTING_FAILURE": 11.5
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ROUTING_FAILURE": 13.5,
+       "ISSUER_UNAVAILABLE": 21.0,
+       "TIMEOUT": 25.5
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 36.33333333333332,
+       "INVALID_PIN": 6.333333333333331,
+       "EXPIRED_OR_RESTRICTED_CARD": 6.333333333333331,
+       "ROUTING_FAILURE": 11.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 48.00000000000001,
+       "INSUFFICIENT_FUNDS": 3.0,
+       "EXPIRED_OR_RESTRICTED_CARD": 3.0,
+       "ROUTING_FAILURE": 6.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 50.66666666666667,
+       "ROUTING_FAILURE": 4.0,
+       "INSUFFICIENT_FUNDS": 2.6666666666666665,
+       "INVALID_PIN": 2.6666666666666665
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 59.5,
+       "TIMEOUT": 0.5
+      }
+     }
+    },
+    "C": {
+     "n": 600,
+     "top1": {
+      "mean": 0.905,
+      "low": 0.8816666666666667,
+      "high": 0.9266666666666666
+     },
+     "top3": {
+      "mean": 0.9745833333333334,
+      "low": 0.9620833333333333,
+      "high": 0.9858333333333333
+     },
+     "resolution": {
+      "mean": 0.5016666666666667,
+      "low": 0.46166666666666667,
+      "high": 0.5433333333333333
+     },
+     "fixable_resolution": {
+      "mean": 0.8027777777777778,
+      "low": 0.7611111111111111,
+      "high": 0.8416666666666667
+     },
+     "handover": {
+      "mean": 0.8375,
+      "low": 0.7875,
+      "high": 0.8791666666666667
+     },
+     "good_outcome": {
+      "mean": 0.9366666666666666,
+      "low": 0.9166666666666666,
+      "high": 0.955
+     },
+     "steps": 2.1883333333333335,
+     "escalated": 0.49833333333333335,
+     "novel": 0.155,
+     "blocked": 0.0,
+     "class1_by_locatable": {
+      "True": 1.0,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.5166666666666667
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.8
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.8833333333333333,
+       "precision": 1.0,
+       "resolved": 0.5666666666666667
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 0.6166666666666667,
+       "precision": 0.9487179487179487,
+       "resolved": 0.9333333333333333
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.8450704225352113,
+       "resolved": 0.2
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.6870229007633587,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 0.75,
+       "precision": 0.9926470588235293,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 0.8,
+       "precision": 0.993103448275862,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.7894736842105263,
+       "resolved": 1.0
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 53.0,
+       "TIMEOUT": 2.0,
+       "ROUTING_FAILURE": 4.0,
+       "INSUFFICIENT_FUNDS": 0.3333333333333333,
+       "INVALID_PIN": 0.3333333333333333,
+       "EXPIRED_OR_RESTRICTED_CARD": 0.3333333333333333
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 37.0,
+       "ISSUER_UNAVAILABLE": 11.0,
+       "ROUTING_FAILURE": 12.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 60.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 45.0,
+       "INSUFFICIENT_FUNDS": 15.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 48.0,
+       "INSUFFICIENT_FUNDS": 12.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 60.0
+      }
+     }
+    },
+    "L": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9066666666666666,
+      "low": 0.885,
+      "high": 0.9283333333333333
+     },
+     "top3": {
+      "mean": 0.9766666666666667,
+      "low": 0.9633333333333334,
+      "high": 0.9883333333333333
+     },
+     "resolution": {
+      "mean": 0.495,
+      "low": 0.455,
+      "high": 0.535
+     },
+     "fixable_resolution": {
+      "mean": 0.7972222222222223,
+      "low": 0.7555555555555555,
+      "high": 0.8361111111111111
+     },
+     "handover": {
+      "mean": 0.8458333333333333,
+      "low": 0.8,
+      "high": 0.8875
+     },
+     "good_outcome": {
+      "mean": 0.9316666666666666,
+      "low": 0.9116666666666666,
+      "high": 0.95
+     },
+     "steps": 2.0366666666666666,
+     "escalated": 0.505,
+     "novel": 0.175,
+     "blocked": 0.0,
+     "class1_by_locatable": {
+      "True": 1.0,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.5166666666666667
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.8
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9,
+       "precision": 1.0,
+       "resolved": 0.8833333333333333
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 0.6166666666666667,
+       "precision": 0.9487179487179487,
+       "resolved": 0.65
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.8450704225352113,
+       "resolved": 0.16666666666666666
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.6896551724137931,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 0.75,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 0.8,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.7894736842105263,
+       "resolved": 0.9333333333333333
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 54.0,
+       "TIMEOUT": 2.0,
+       "ROUTING_FAILURE": 4.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 37.0,
+       "ISSUER_UNAVAILABLE": 11.0,
+       "ROUTING_FAILURE": 12.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 60.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 45.0,
+       "INSUFFICIENT_FUNDS": 15.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 48.0,
+       "INSUFFICIENT_FUNDS": 12.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 60.0
+      }
+     }
+    },
+    "L+memory": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9016666666666666,
+      "low": 0.8783333333333333,
+      "high": 0.925
+     },
+     "top3": {
+      "mean": 0.9783333333333334,
+      "low": 0.9666666666666667,
+      "high": 0.9883333333333333
+     },
+     "resolution": {
+      "mean": 0.4683333333333333,
+      "low": 0.42833333333333334,
+      "high": 0.5066666666666667
+     },
+     "fixable_resolution": {
+      "mean": 0.7638888888888888,
+      "low": 0.7194444444444444,
+      "high": 0.8083333333333333
+     },
+     "handover": {
+      "mean": 0.8416666666666667,
+      "low": 0.7958333333333333,
+      "high": 0.8833333333333333
+     },
+     "good_outcome": {
+      "mean": 0.92,
+      "low": 0.8966666666666666,
+      "high": 0.94
+     },
+     "steps": 2.0,
+     "escalated": 0.5316666666666666,
+     "novel": 0.21333333333333335,
+     "blocked": 0.0,
+     "class1_by_locatable": {
+      "True": 0.967741935483871,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 1.0,
+       "resolved": 0.5
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.7833333333333333
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9333333333333333,
+       "precision": 1.0,
+       "resolved": 0.9166666666666666
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 0.65,
+       "precision": 0.8297872340425532,
+       "resolved": 0.48333333333333334
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.9166666666666666,
+       "precision": 0.8333333333333334,
+       "resolved": 0.1
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.6896551724137931,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 0.75,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 0.8,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 0.8194444444444444,
+       "resolved": 0.9
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 59.0,
+       "ROUTING_FAILURE": 1.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 56.0,
+       "TIMEOUT": 2.0,
+       "ROUTING_FAILURE": 2.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 39.0,
+       "ISSUER_UNAVAILABLE": 11.0,
+       "ROUTING_FAILURE": 10.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 55.0,
+       "TIMEOUT": 5.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 45.0,
+       "INSUFFICIENT_FUNDS": 15.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 48.0,
+       "INSUFFICIENT_FUNDS": 12.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 59.0,
+       "TIMEOUT": 1.0
+      }
+     }
+    },
+    "L+feedback": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9133333333333333,
+      "low": 0.89,
+      "high": 0.935
+     },
+     "top3": {
+      "mean": 0.9783333333333334,
+      "low": 0.9666666666666667,
+      "high": 0.9883333333333333
+     },
+     "resolution": {
+      "mean": 0.5066666666666667,
+      "low": 0.465,
+      "high": 0.545
+     },
+     "fixable_resolution": {
+      "mean": 0.8055555555555556,
+      "low": 0.7638888888888888,
+      "high": 0.8444444444444444
+     },
+     "handover": {
+      "mean": 0.8125,
+      "low": 0.7666666666666667,
+      "high": 0.8583333333333333
+     },
+     "good_outcome": {
+      "mean": 0.9333333333333333,
+      "low": 0.9116666666666666,
+      "high": 0.9516666666666667
+     },
+     "steps": 2.0816666666666666,
+     "escalated": 0.49333333333333335,
+     "novel": 0.12666666666666668,
+     "blocked": 0.0,
+     "class1_by_locatable": {
+      "True": 0.967741935483871,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.5
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.7833333333333333
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9333333333333333,
+       "precision": 1.0,
+       "resolved": 0.9166666666666666
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 0.8,
+       "precision": 0.8275862068965517,
+       "resolved": 0.7166666666666667
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.95,
+       "precision": 0.8382352941176471,
+       "resolved": 0.23333333333333334
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 0.9666666666666667,
+       "precision": 0.6904761904761905,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 0.75,
+       "precision": 0.9375,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 0.8,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 1.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 0.9333333333333333,
+       "precision": 0.9655172413793104,
+       "resolved": 0.9166666666666666
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 56.0,
+       "TIMEOUT": 3.0,
+       "ROUTING_FAILURE": 1.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 48.0,
+       "ISSUER_UNAVAILABLE": 11.0,
+       "ROUTING_FAILURE": 1.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 57.0,
+       "TIMEOUT": 3.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 58.0,
+       "INVALID_PIN": 2.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 45.0,
+       "INSUFFICIENT_FUNDS": 15.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 48.0,
+       "INSUFFICIENT_FUNDS": 11.0,
+       "INVALID_PIN": 1.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 56.0,
+       "TIMEOUT": 4.0
+      }
+     }
+    }
+   },
+   "approver_none": {
+    "A": {
+     "n": 600,
+     "top1": {
+      "mean": 0.653,
+      "low": 0.6233888888888889,
+      "high": 0.6831666666666666
+     },
+     "top3": {
+      "mean": 0.8590925925925925,
+      "low": 0.8364074074074074,
+      "high": 0.8821666666666665
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 0.625,
+       "precision": 0.4699248120300752,
+       "resolved": null
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 0.4,
+       "precision": 0.6611570247933884,
+       "resolved": null
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.43833333333333346,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 0.8166666666666667,
+       "precision": 0.38191738113795787,
+       "resolved": null
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.35,
+       "precision": 0.6122448979591837,
+       "resolved": null
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 0.6666666666666666,
+       "precision": 0.75046904315197,
+       "resolved": null
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 0.8333333333333334,
+       "precision": 0.732064421669107,
+       "resolved": null
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 0.8000000000000002,
+       "precision": 0.7350689127105666,
+       "resolved": null
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.9630818619582665,
+       "resolved": null
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 0.6,
+       "precision": 0.7860262008733625,
+       "resolved": null
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 37.5,
+       "MISSING_MANDATORY_FIELD": 10.0,
+       "ROUTING_FAILURE": 7.5,
+       "TIMEOUT": 5.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "TIMEOUT": 12.0,
+       "MALFORMED_FIELD": 24.0,
+       "MISSING_MANDATORY_FIELD": 24.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "MALFORMED_FIELD": 2.3000000000000007,
+       "MISSING_MANDATORY_FIELD": 2.3000000000000007,
+       "SECURITY_MAC_FAILURE": 26.300000000000015,
+       "TIMEOUT": 15.299999999999994,
+       "ISSUER_UNAVAILABLE": 2.3000000000000007,
+       "INSUFFICIENT_FUNDS": 2.3000000000000007,
+       "INVALID_PIN": 2.3000000000000007,
+       "EXPIRED_OR_RESTRICTED_CARD": 2.3000000000000007,
+       "REVERSAL_PROBLEM": 2.3000000000000007,
+       "ROUTING_FAILURE": 2.3000000000000007
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 49.0,
+       "ISSUER_UNAVAILABLE": 11.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "TIMEOUT": 39.0,
+       "ISSUER_UNAVAILABLE": 21.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 40.0,
+       "INVALID_PIN": 10.0,
+       "EXPIRED_OR_RESTRICTED_CARD": 10.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 50.000000000000014,
+       "INSUFFICIENT_FUNDS": 4.999999999999999,
+       "EXPIRED_OR_RESTRICTED_CARD": 4.999999999999999
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 48.00000000000001,
+       "INSUFFICIENT_FUNDS": 5.999999999999998,
+       "INVALID_PIN": 5.999999999999998
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "MALFORMED_FIELD": 16.0,
+       "ROUTING_FAILURE": 36.0,
+       "TIMEOUT": 8.0
+      }
+     }
+    },
+    "B": {
+     "n": 600,
+     "top1": {
+      "mean": 0.8058333333333333,
+      "low": 0.7730555555555555,
+      "high": 0.835
+     },
+     "top3": {
+      "mean": 0.9583333333333334,
+      "low": 0.9444444444444444,
+      "high": 0.9727777777777777
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.96,
+       "resolved": null
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 0.9583333333333334,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.8833333333333333,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 0.625,
+       "precision": 0.5725190839694656,
+       "resolved": null
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.35,
+       "precision": 0.65625,
+       "resolved": null
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 0.6055555555555555,
+       "precision": 0.8650793650793651,
+       "resolved": null
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 0.8,
+       "precision": 0.8421052631578949,
+       "resolved": null
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 0.8444444444444444,
+       "precision": 0.8444444444444446,
+       "resolved": null
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": null
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 0.9916666666666667,
+       "precision": 0.54337899543379,
+       "resolved": null
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 57.5,
+       "MALFORMED_FIELD": 2.5
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 53.0,
+       "TIMEOUT": 2.0,
+       "ROUTING_FAILURE": 4.0,
+       "NONE": 1.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 37.5,
+       "ISSUER_UNAVAILABLE": 11.0,
+       "ROUTING_FAILURE": 11.5
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ROUTING_FAILURE": 13.5,
+       "ISSUER_UNAVAILABLE": 21.0,
+       "TIMEOUT": 25.5
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 36.33333333333332,
+       "INVALID_PIN": 6.333333333333331,
+       "EXPIRED_OR_RESTRICTED_CARD": 6.333333333333331,
+       "ROUTING_FAILURE": 11.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 48.00000000000001,
+       "INSUFFICIENT_FUNDS": 3.0,
+       "EXPIRED_OR_RESTRICTED_CARD": 3.0,
+       "ROUTING_FAILURE": 6.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 50.66666666666667,
+       "ROUTING_FAILURE": 4.0,
+       "INSUFFICIENT_FUNDS": 2.6666666666666665,
+       "INVALID_PIN": 2.6666666666666665
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 59.5,
+       "TIMEOUT": 0.5
+      }
+     }
+    },
+    "C": {
+     "n": 600,
+     "top1": {
+      "mean": 0.905,
+      "low": 0.8816666666666667,
+      "high": 0.9266666666666666
+     },
+     "top3": {
+      "mean": 0.9745833333333334,
+      "low": 0.9620833333333333,
+      "high": 0.9858333333333333
+     },
+     "resolution": {
+      "mean": 0.28833333333333333,
+      "low": 0.25,
+      "high": 0.325
+     },
+     "fixable_resolution": {
+      "mean": 0.44722222222222224,
+      "low": 0.39166666666666666,
+      "high": 0.5
+     },
+     "handover": {
+      "mean": 0.8375,
+      "low": 0.7875,
+      "high": 0.8791666666666667
+     },
+     "good_outcome": {
+      "mean": 0.9233333333333333,
+      "low": 0.9016666666666666,
+      "high": 0.9433333333333334
+     },
+     "steps": 1.9583333333333333,
+     "escalated": 0.7116666666666667,
+     "novel": 0.155,
+     "blocked": 0.22166666666666668,
+     "class1_by_locatable": {
+      "True": 1.0,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.5166666666666667
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.8
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.8833333333333333,
+       "precision": 1.0,
+       "resolved": 0.5666666666666667
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 0.6166666666666667,
+       "precision": 0.9487179487179487,
+       "resolved": 0.8
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.8450704225352113,
+       "resolved": 0.2
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.6870229007633587,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 0.75,
+       "precision": 0.9926470588235293,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 0.8,
+       "precision": 0.993103448275862,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.7894736842105263,
+       "resolved": 0.0
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 53.0,
+       "TIMEOUT": 2.0,
+       "ROUTING_FAILURE": 4.0,
+       "INSUFFICIENT_FUNDS": 0.3333333333333333,
+       "INVALID_PIN": 0.3333333333333333,
+       "EXPIRED_OR_RESTRICTED_CARD": 0.3333333333333333
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 37.0,
+       "ISSUER_UNAVAILABLE": 11.0,
+       "ROUTING_FAILURE": 12.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 60.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 45.0,
+       "INSUFFICIENT_FUNDS": 15.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 48.0,
+       "INSUFFICIENT_FUNDS": 12.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 60.0
+      }
+     }
+    },
+    "L": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9066666666666666,
+      "low": 0.885,
+      "high": 0.9283333333333333
+     },
+     "top3": {
+      "mean": 0.9766666666666667,
+      "low": 0.9633333333333334,
+      "high": 0.9883333333333333
+     },
+     "resolution": {
+      "mean": 0.295,
+      "low": 0.25833333333333336,
+      "high": 0.335
+     },
+     "fixable_resolution": {
+      "mean": 0.4638888888888889,
+      "low": 0.4111111111111111,
+      "high": 0.5166666666666667
+     },
+     "handover": {
+      "mean": 0.8458333333333333,
+      "low": 0.8,
+      "high": 0.8875
+     },
+     "good_outcome": {
+      "mean": 0.925,
+      "low": 0.9033333333333333,
+      "high": 0.945
+     },
+     "steps": 1.83,
+     "escalated": 0.705,
+     "novel": 0.175,
+     "blocked": 0.20333333333333334,
+     "class1_by_locatable": {
+      "True": 1.0,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.5166666666666667
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.8
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9,
+       "precision": 1.0,
+       "resolved": 0.8833333333333333
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 0.6166666666666667,
+       "precision": 0.9487179487179487,
+       "resolved": 0.5833333333333334
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.8450704225352113,
+       "resolved": 0.16666666666666666
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.6896551724137931,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 0.75,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 0.8,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.7894736842105263,
+       "resolved": 0.0
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 54.0,
+       "TIMEOUT": 2.0,
+       "ROUTING_FAILURE": 4.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 37.0,
+       "ISSUER_UNAVAILABLE": 11.0,
+       "ROUTING_FAILURE": 12.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 60.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 45.0,
+       "INSUFFICIENT_FUNDS": 15.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 48.0,
+       "INSUFFICIENT_FUNDS": 12.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 60.0
+      }
+     }
+    },
+    "L+memory": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9033333333333333,
+      "low": 0.88,
+      "high": 0.9266666666666666
+     },
+     "top3": {
+      "mean": 0.9783333333333334,
+      "low": 0.9666666666666667,
+      "high": 0.9883333333333333
+     },
+     "resolution": {
+      "mean": 0.28,
+      "low": 0.24333333333333335,
+      "high": 0.315
+     },
+     "fixable_resolution": {
+      "mean": 0.45,
+      "low": 0.4,
+      "high": 0.5
+     },
+     "handover": {
+      "mean": 0.8416666666666667,
+      "low": 0.7958333333333333,
+      "high": 0.8833333333333333
+     },
+     "good_outcome": {
+      "mean": 0.9216666666666666,
+      "low": 0.8983333333333333,
+      "high": 0.9416666666666667
+     },
+     "steps": 1.8083333333333333,
+     "escalated": 0.72,
+     "novel": 0.21166666666666667,
+     "blocked": 0.19,
+     "class1_by_locatable": {
+      "True": 1.0,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.5166666666666667
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.7833333333333333
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9333333333333333,
+       "precision": 1.0,
+       "resolved": 0.9166666666666666
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 0.65,
+       "precision": 0.8297872340425532,
+       "resolved": 0.48333333333333334
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.9166666666666666,
+       "precision": 0.8333333333333334,
+       "resolved": 0.1
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 0.6896551724137931,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 0.75,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 0.8,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 0.9833333333333333,
+       "precision": 0.8309859154929577,
+       "resolved": 0.0
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 56.0,
+       "TIMEOUT": 2.0,
+       "ROUTING_FAILURE": 2.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 39.0,
+       "ISSUER_UNAVAILABLE": 11.0,
+       "ROUTING_FAILURE": 10.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 55.0,
+       "TIMEOUT": 5.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 60.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 45.0,
+       "INSUFFICIENT_FUNDS": 15.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 48.0,
+       "INSUFFICIENT_FUNDS": 12.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 59.0,
+       "TIMEOUT": 1.0
+      }
+     }
+    },
+    "L+feedback": {
+     "n": 600,
+     "top1": {
+      "mean": 0.9133333333333333,
+      "low": 0.89,
+      "high": 0.935
+     },
+     "top3": {
+      "mean": 0.9783333333333334,
+      "low": 0.9666666666666667,
+      "high": 0.9883333333333333
+     },
+     "resolution": {
+      "mean": 0.315,
+      "low": 0.2783333333333333,
+      "high": 0.3516666666666667
+     },
+     "fixable_resolution": {
+      "mean": 0.4861111111111111,
+      "low": 0.43333333333333335,
+      "high": 0.5416666666666666
+     },
+     "handover": {
+      "mean": 0.8125,
+      "low": 0.7666666666666667,
+      "high": 0.8583333333333333
+     },
+     "good_outcome": {
+      "mean": 0.9333333333333333,
+      "low": 0.9116666666666666,
+      "high": 0.9516666666666667
+     },
+     "steps": 1.89,
+     "escalated": 0.685,
+     "novel": 0.12666666666666668,
+     "blocked": 0.19166666666666668,
+     "class1_by_locatable": {
+      "True": 0.967741935483871,
+      "False": 0.0
+     },
+     "per_class": {
+      "MALFORMED_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.5
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.7833333333333333
+      },
+      "SECURITY_MAC_FAILURE": {
+       "support": 60,
+       "recall": 0.9333333333333333,
+       "precision": 1.0,
+       "resolved": 0.9166666666666666
+      },
+      "TIMEOUT": {
+       "support": 60,
+       "recall": 0.8,
+       "precision": 0.8275862068965517,
+       "resolved": 0.7166666666666667
+      },
+      "ISSUER_UNAVAILABLE": {
+       "support": 60,
+       "recall": 0.95,
+       "precision": 0.8382352941176471,
+       "resolved": 0.23333333333333334
+      },
+      "INSUFFICIENT_FUNDS": {
+       "support": 60,
+       "recall": 0.9666666666666667,
+       "precision": 0.6904761904761905,
+       "resolved": 0.0
+      },
+      "INVALID_PIN": {
+       "support": 60,
+       "recall": 0.75,
+       "precision": 0.9375,
+       "resolved": 0.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "support": 60,
+       "recall": 0.8,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "REVERSAL_PROBLEM": {
+       "support": 60,
+       "recall": 1.0,
+       "precision": 1.0,
+       "resolved": 0.0
+      },
+      "ROUTING_FAILURE": {
+       "support": 60,
+       "recall": 0.9333333333333333,
+       "precision": 0.9655172413793104,
+       "resolved": 0.0
+      }
+     },
+     "confusion": {
+      "MALFORMED_FIELD": {
+       "MALFORMED_FIELD": 60.0
+      },
+      "MISSING_MANDATORY_FIELD": {
+       "MISSING_MANDATORY_FIELD": 60.0
+      },
+      "SECURITY_MAC_FAILURE": {
+       "SECURITY_MAC_FAILURE": 56.0,
+       "TIMEOUT": 3.0,
+       "ROUTING_FAILURE": 1.0
+      },
+      "TIMEOUT": {
+       "TIMEOUT": 48.0,
+       "ISSUER_UNAVAILABLE": 11.0,
+       "ROUTING_FAILURE": 1.0
+      },
+      "ISSUER_UNAVAILABLE": {
+       "ISSUER_UNAVAILABLE": 57.0,
+       "TIMEOUT": 3.0
+      },
+      "INSUFFICIENT_FUNDS": {
+       "INSUFFICIENT_FUNDS": 58.0,
+       "INVALID_PIN": 2.0
+      },
+      "INVALID_PIN": {
+       "INVALID_PIN": 45.0,
+       "INSUFFICIENT_FUNDS": 15.0
+      },
+      "EXPIRED_OR_RESTRICTED_CARD": {
+       "EXPIRED_OR_RESTRICTED_CARD": 48.0,
+       "INSUFFICIENT_FUNDS": 11.0,
+       "INVALID_PIN": 1.0
+      },
+      "REVERSAL_PROBLEM": {
+       "REVERSAL_PROBLEM": 60.0
+      },
+      "ROUTING_FAILURE": {
+       "ROUTING_FAILURE": 56.0,
+       "TIMEOUT": 4.0
+      }
+     }
+    }
+   },
+   "learning_curve": {
+    "n": 1000,
+    "seeds": [
+     3001,
+     3002,
+     3003,
+     3004,
+     3005
+    ],
+    "window": 100,
+    "curve": {
+     "frozen": [
+      {
+       "from": 0,
+       "resolution": 0.532,
+       "top1": 0.904,
+       "good": 0.93,
+       "steps": 2.076
+      },
+      {
+       "from": 100,
+       "resolution": 0.528,
+       "top1": 0.896,
+       "good": 0.938,
+       "steps": 2.03
+      },
+      {
+       "from": 200,
+       "resolution": 0.492,
+       "top1": 0.902,
+       "good": 0.938,
+       "steps": 1.996
+      },
+      {
+       "from": 300,
+       "resolution": 0.504,
+       "top1": 0.882,
+       "good": 0.918,
+       "steps": 1.982
+      },
+      {
+       "from": 400,
+       "resolution": 0.498,
+       "top1": 0.898,
+       "good": 0.932,
+       "steps": 1.996
+      },
+      {
+       "from": 500,
+       "resolution": 0.498,
+       "top1": 0.908,
+       "good": 0.926,
+       "steps": 2.048
+      },
+      {
+       "from": 600,
+       "resolution": 0.524,
+       "top1": 0.894,
+       "good": 0.928,
+       "steps": 1.976
+      },
+      {
+       "from": 700,
+       "resolution": 0.482,
+       "top1": 0.882,
+       "good": 0.908,
+       "steps": 2.022
+      },
+      {
+       "from": 800,
+       "resolution": 0.506,
+       "top1": 0.888,
+       "good": 0.926,
+       "steps": 2.066
+      },
+      {
+       "from": 900,
+       "resolution": 0.492,
+       "top1": 0.9,
+       "good": 0.92,
+       "steps": 2.002
+      }
+     ],
+     "learner": [
+      {
+       "from": 0,
+       "resolution": 0.552,
+       "top1": 0.904,
+       "good": 0.928,
+       "steps": 2.134
+      },
+      {
+       "from": 100,
+       "resolution": 0.53,
+       "top1": 0.888,
+       "good": 0.92,
+       "steps": 2.074
+      },
+      {
+       "from": 200,
+       "resolution": 0.504,
+       "top1": 0.894,
+       "good": 0.922,
+       "steps": 1.988
+      },
+      {
+       "from": 300,
+       "resolution": 0.502,
+       "top1": 0.876,
+       "good": 0.904,
+       "steps": 1.964
+      },
+      {
+       "from": 400,
+       "resolution": 0.48,
+       "top1": 0.906,
+       "good": 0.924,
+       "steps": 2.012
+      },
+      {
+       "from": 500,
+       "resolution": 0.488,
+       "top1": 0.892,
+       "good": 0.904,
+       "steps": 2.038
+      },
+      {
+       "from": 600,
+       "resolution": 0.5,
+       "top1": 0.88,
+       "good": 0.904,
+       "steps": 1.98
+      },
+      {
+       "from": 700,
+       "resolution": 0.472,
+       "top1": 0.864,
+       "good": 0.88,
+       "steps": 2.04
+      },
+      {
+       "from": 800,
+       "resolution": 0.48,
+       "top1": 0.866,
+       "good": 0.898,
+       "steps": 2.03
+      },
+      {
+       "from": 900,
+       "resolution": 0.494,
+       "top1": 0.896,
+       "good": 0.908,
+       "steps": 2.042
+      }
+     ],
+     "learner+memory": [
+      {
+       "from": 0,
+       "resolution": 0.546,
+       "top1": 0.904,
+       "good": 0.928,
+       "steps": 2.138
+      },
+      {
+       "from": 100,
+       "resolution": 0.538,
+       "top1": 0.888,
+       "good": 0.926,
+       "steps": 2.094
+      },
+      {
+       "from": 200,
+       "resolution": 0.482,
+       "top1": 0.874,
+       "good": 0.896,
+       "steps": 2.012
+      },
+      {
+       "from": 300,
+       "resolution": 0.49,
+       "top1": 0.858,
+       "good": 0.884,
+       "steps": 2.002
+      },
+      {
+       "from": 400,
+       "resolution": 0.488,
+       "top1": 0.89,
+       "good": 0.91,
+       "steps": 2.028
+      },
+      {
+       "from": 500,
+       "resolution": 0.49,
+       "top1": 0.86,
+       "good": 0.87,
+       "steps": 2.09
+      },
+      {
+       "from": 600,
+       "resolution": 0.5,
+       "top1": 0.874,
+       "good": 0.892,
+       "steps": 2.05
+      },
+      {
+       "from": 700,
+       "resolution": 0.49,
+       "top1": 0.856,
+       "good": 0.878,
+       "steps": 2.106
+      },
+      {
+       "from": 800,
+       "resolution": 0.514,
+       "top1": 0.868,
+       "good": 0.886,
+       "steps": 2.154
+      },
+      {
+       "from": 900,
+       "resolution": 0.516,
+       "top1": 0.866,
+       "good": 0.894,
+       "steps": 2.118
+      }
+     ],
+     "learner+feedback": [
+      {
+       "from": 0,
+       "resolution": 0.544,
+       "top1": 0.91,
+       "good": 0.934,
+       "steps": 2.138
+      },
+      {
+       "from": 100,
+       "resolution": 0.546,
+       "top1": 0.88,
+       "good": 0.916,
+       "steps": 2.124
+      },
+      {
+       "from": 200,
+       "resolution": 0.512,
+       "top1": 0.896,
+       "good": 0.92,
+       "steps": 2.06
+      },
+      {
+       "from": 300,
+       "resolution": 0.53,
+       "top1": 0.904,
+       "good": 0.92,
+       "steps": 2.054
+      },
+      {
+       "from": 400,
+       "resolution": 0.51,
+       "top1": 0.922,
+       "good": 0.934,
+       "steps": 2.068
+      },
+      {
+       "from": 500,
+       "resolution": 0.514,
+       "top1": 0.906,
+       "good": 0.914,
+       "steps": 2.142
+      },
+      {
+       "from": 600,
+       "resolution": 0.508,
+       "top1": 0.904,
+       "good": 0.918,
+       "steps": 2.036
+      },
+      {
+       "from": 700,
+       "resolution": 0.506,
+       "top1": 0.908,
+       "good": 0.92,
+       "steps": 2.082
+      },
+      {
+       "from": 800,
+       "resolution": 0.528,
+       "top1": 0.916,
+       "good": 0.93,
+       "steps": 2.154
+      },
+      {
+       "from": 900,
+       "resolution": 0.518,
+       "top1": 0.924,
+       "good": 0.936,
+       "steps": 2.064
+      }
+     ]
+    },
+    "learner_minus_frozen": {
+     "learner": {
+      "resolution": {
+       "mean": -0.0054,
+       "low": -0.0128,
+       "high": 0.0018
+      },
+      "top1": {
+       "mean": -0.0088,
+       "low": -0.0128,
+       "high": -0.0046
+      },
+      "good": {
+       "mean": -0.0172,
+       "low": -0.0224,
+       "high": -0.0124
+      },
+      "steps": {
+       "mean": 0.0108,
+       "low": -0.0058,
+       "high": 0.0294
+      }
+     },
+     "learner+memory": {
+      "resolution": {
+       "mean": -0.0002,
+       "low": -0.008,
+       "high": 0.0078
+      },
+      "top1": {
+       "mean": -0.0216,
+       "low": -0.0288,
+       "high": -0.0142
+      },
+      "good": {
+       "mean": -0.03,
+       "low": -0.0364,
+       "high": -0.024
+      },
+      "steps": {
+       "mean": 0.0598,
+       "low": 0.0442,
+       "high": 0.0764
+      }
+     },
+     "learner+feedback": {
+      "resolution": {
+       "mean": 0.016,
+       "low": 0.0088,
+       "high": 0.0226
+      },
+      "top1": {
+       "mean": 0.0116,
+       "low": 0.0058,
+       "high": 0.0174
+      },
+      "good": {
+       "mean": -0.0022,
+       "low": -0.007,
+       "high": 0.0026
+      },
+      "steps": {
+       "mean": 0.0728,
+       "low": 0.0558,
+       "high": 0.09
+      }
+     }
+    }
+   },
+   "robustness_fields": {
+    "n": 600,
+    "kind": "fields",
+    "rows": [
+     {
+      "p_missing": 0.0,
+      "A": {
+       "top1": 0.6627777777777778
+      },
+      "B": {
+       "top1": 0.8130555555555555
+      },
+      "C": {
+       "top1": 0.8983333333333333,
+       "resolution": 0.49833333333333335,
+       "good": 0.935
+      }
+     },
+     {
+      "p_missing": 0.1,
+      "A": {
+       "top1": 0.6627777777777778
+      },
+      "B": {
+       "top1": 0.8130555555555555
+      },
+      "C": {
+       "top1": 0.8983333333333333,
+       "resolution": 0.49833333333333335,
+       "good": 0.935
+      }
+     },
+     {
+      "p_missing": 0.2,
+      "A": {
+       "top1": 0.6627777777777778
+      },
+      "B": {
+       "top1": 0.8130555555555555
+      },
+      "C": {
+       "top1": 0.8983333333333333,
+       "resolution": 0.49833333333333335,
+       "good": 0.935
+      }
+     },
+     {
+      "p_missing": 0.3,
+      "A": {
+       "top1": 0.6627777777777778
+      },
+      "B": {
+       "top1": 0.8130555555555555
+      },
+      "C": {
+       "top1": 0.8983333333333333,
+       "resolution": 0.49833333333333335,
+       "good": 0.935
+      }
+     },
+     {
+      "p_missing": 0.4,
+      "A": {
+       "top1": 0.6627777777777778
+      },
+      "B": {
+       "top1": 0.8130555555555555
+      },
+      "C": {
+       "top1": 0.8983333333333333,
+       "resolution": 0.49833333333333335,
+       "good": 0.935
+      }
+     },
+     {
+      "p_missing": 0.5,
+      "A": {
+       "top1": 0.6627777777777778
+      },
+      "B": {
+       "top1": 0.8130555555555555
+      },
+      "C": {
+       "top1": 0.8983333333333333,
+       "resolution": 0.49833333333333335,
+       "good": 0.935
+      }
+     }
+    ]
+   },
+   "robustness_elapsed": {
+    "n": 600,
+    "kind": "elapsed",
+    "rows": [
+     {
+      "p_missing": 0.0,
+      "A": {
+       "top1": 0.653
+      },
+      "B": {
+       "top1": 0.8058333333333333
+      },
+      "C": {
+       "top1": 0.905,
+       "resolution": 0.5016666666666667,
+       "good": 0.9366666666666666
+      }
+     },
+     {
+      "p_missing": 0.1,
+      "A": {
+       "top1": 0.653
+      },
+      "B": {
+       "top1": 0.8058333333333333
+      },
+      "C": {
+       "top1": 0.905,
+       "resolution": 0.5016666666666667,
+       "good": 0.9366666666666666
+      }
+     },
+     {
+      "p_missing": 0.2,
+      "A": {
+       "top1": 0.653
+      },
+      "B": {
+       "top1": 0.8058333333333333
+      },
+      "C": {
+       "top1": 0.905,
+       "resolution": 0.5016666666666667,
+       "good": 0.9366666666666666
+      }
+     },
+     {
+      "p_missing": 0.3,
+      "A": {
+       "top1": 0.653
+      },
+      "B": {
+       "top1": 0.8058333333333333
+      },
+      "C": {
+       "top1": 0.905,
+       "resolution": 0.5016666666666667,
+       "good": 0.9366666666666666
+      }
+     },
+     {
+      "p_missing": 0.4,
+      "A": {
+       "top1": 0.653
+      },
+      "B": {
+       "top1": 0.8066666666666666
+      },
+      "C": {
+       "top1": 0.905,
+       "resolution": 0.5016666666666667,
+       "good": 0.9366666666666666
+      }
+     },
+     {
+      "p_missing": 0.5,
+      "A": {
+       "top1": 0.653
+      },
+      "B": {
+       "top1": 0.8083333333333333
+      },
+      "C": {
+       "top1": 0.905,
+       "resolution": 0.5016666666666667,
+       "good": 0.9366666666666666
+      }
+     }
+    ]
+   },
+   "robustness_reply": {
+    "n": 600,
+    "kind": "reply",
+    "rows": [
+     {
+      "p_missing": 0.0,
+      "A": {
+       "top1": 0.653
+      },
+      "B": {
+       "top1": 0.8058333333333333
+      },
+      "C": {
+       "top1": 0.905,
+       "resolution": 0.5016666666666667,
+       "good": 0.9366666666666666
+      }
+     },
+     {
+      "p_missing": 0.1,
+      "A": {
+       "top1": 0.5840555555555556
+      },
+      "B": {
+       "top1": 0.7655555555555555
+      },
+      "C": {
+       "top1": 0.8666666666666667,
+       "resolution": 0.49833333333333335,
+       "good": 0.8983333333333333
+      }
+     },
+     {
+      "p_missing": 0.2,
+      "A": {
+       "top1": 0.5423888888888889
+      },
+      "B": {
+       "top1": 0.7397222222222222
+      },
+      "C": {
+       "top1": 0.8383333333333334,
+       "resolution": 0.5,
+       "good": 0.8666666666666667
+      }
+     },
+     {
+      "p_missing": 0.3,
+      "A": {
+       "top1": 0.5123888888888889
+      },
+      "B": {
+       "top1": 0.7433333333333333
+      },
+      "C": {
+       "top1": 0.835,
+       "resolution": 0.49333333333333335,
+       "good": 0.8616666666666667
+      }
+     },
+     {
+      "p_missing": 0.4,
+      "A": {
+       "top1": 0.4315555555555556
+      },
+      "B": {
+       "top1": 0.6963888888888888
+      },
+      "C": {
+       "top1": 0.7883333333333333,
+       "resolution": 0.47833333333333333,
+       "good": 0.8166666666666667
+      }
+     },
+     {
+      "p_missing": 0.5,
+      "A": {
+       "top1": 0.3898888888888889
+      },
+      "B": {
+       "top1": 0.6802777777777778
+      },
+      "C": {
+       "top1": 0.7766666666666666,
+       "resolution": 0.48833333333333334,
+       "good": 0.7983333333333333
+      }
+     }
+    ]
+   },
+   "novelty": {
+    "n": 600,
+    "false_alarm": 0.155,
+    "detection": 1.0
+   }
+  }
+ },
+ "drift": {
+  "n": 1000,
+  "at": 400,
+  "window": 100,
+  "seeds": [
+   3001,
+   3002,
+   3003,
+   3004,
+   3005
+  ],
+  "before": "dev",
+  "after": "test",
+  "curve": {
+   "frozen": [
+    {
+     "from": 0,
+     "good": 0.998,
+     "top1": 0.998,
+     "resolution": 0.582
+    },
+    {
+     "from": 100,
+     "good": 0.994,
+     "top1": 0.994,
+     "resolution": 0.538
+    },
+    {
+     "from": 200,
+     "good": 0.994,
+     "top1": 0.994,
+     "resolution": 0.572
+    },
+    {
+     "from": 300,
+     "good": 0.994,
+     "top1": 0.994,
+     "resolution": 0.6
+    },
+    {
+     "from": 400,
+     "good": 0.894,
+     "top1": 0.862,
+     "resolution": 0.462
+    },
+    {
+     "from": 500,
+     "good": 0.95,
+     "top1": 0.908,
+     "resolution": 0.486
+    },
+    {
+     "from": 600,
+     "good": 0.938,
+     "top1": 0.9,
+     "resolution": 0.528
+    },
+    {
+     "from": 700,
+     "good": 0.936,
+     "top1": 0.908,
+     "resolution": 0.514
+    },
+    {
+     "from": 800,
+     "good": 0.93,
+     "top1": 0.9,
+     "resolution": 0.5
+    },
+    {
+     "from": 900,
+     "good": 0.93,
+     "top1": 0.898,
+     "resolution": 0.49
+    }
+   ],
+   "learner": [
+    {
+     "from": 0,
+     "good": 0.99,
+     "top1": 0.99,
+     "resolution": 0.566
+    },
+    {
+     "from": 100,
+     "good": 0.982,
+     "top1": 0.982,
+     "resolution": 0.522
+    },
+    {
+     "from": 200,
+     "good": 0.984,
+     "top1": 0.984,
+     "resolution": 0.558
+    },
+    {
+     "from": 300,
+     "good": 0.982,
+     "top1": 0.982,
+     "resolution": 0.586
+    },
+    {
+     "from": 400,
+     "good": 0.892,
+     "top1": 0.862,
+     "resolution": 0.476
+    },
+    {
+     "from": 500,
+     "good": 0.956,
+     "top1": 0.922,
+     "resolution": 0.506
+    },
+    {
+     "from": 600,
+     "good": 0.93,
+     "top1": 0.896,
+     "resolution": 0.526
+    },
+    {
+     "from": 700,
+     "good": 0.928,
+     "top1": 0.908,
+     "resolution": 0.532
+    },
+    {
+     "from": 800,
+     "good": 0.924,
+     "top1": 0.896,
+     "resolution": 0.504
+    },
+    {
+     "from": 900,
+     "good": 0.924,
+     "top1": 0.9,
+     "resolution": 0.478
+    }
+   ],
+   "learner+feedback": [
+    {
+     "from": 0,
+     "good": 0.99,
+     "top1": 0.99,
+     "resolution": 0.57
+    },
+    {
+     "from": 100,
+     "good": 0.982,
+     "top1": 0.98,
+     "resolution": 0.52
+    },
+    {
+     "from": 200,
+     "good": 0.984,
+     "top1": 0.984,
+     "resolution": 0.558
+    },
+    {
+     "from": 300,
+     "good": 0.988,
+     "top1": 0.988,
+     "resolution": 0.58
+    },
+    {
+     "from": 400,
+     "good": 0.866,
+     "top1": 0.842,
+     "resolution": 0.452
+    },
+    {
+     "from": 500,
+     "good": 0.942,
+     "top1": 0.916,
+     "resolution": 0.5
+    },
+    {
+     "from": 600,
+     "good": 0.93,
+     "top1": 0.9,
+     "resolution": 0.508
+    },
+    {
+     "from": 700,
+     "good": 0.936,
+     "top1": 0.924,
+     "resolution": 0.542
+    },
+    {
+     "from": 800,
+     "good": 0.936,
+     "top1": 0.914,
+     "resolution": 0.544
+    },
+    {
+     "from": 900,
+     "good": 0.946,
+     "top1": 0.93,
+     "resolution": 0.524
+    }
+   ]
+  },
+  "after_minus_frozen": {
+   "learner": {
+    "good": {
+     "mean": -0.004,
+     "low": -0.008666666666666666,
+     "high": 0.0003333333333333333
+    },
+    "top1": {
+     "mean": 0.0013333333333333333,
+     "low": -0.003,
+     "high": 0.005333333333333333
+    },
+    "resolution": {
+     "mean": 0.007,
+     "low": -0.0013333333333333333,
+     "high": 0.016
+    }
+   },
+   "learner+feedback": {
+    "good": {
+     "mean": -0.0036666666666666666,
+     "low": -0.010666666666666666,
+     "high": 0.003
+    },
+    "top1": {
+     "mean": 0.008333333333333333,
+     "low": 0.0,
+     "high": 0.016666666666666666
+    },
+    "resolution": {
+     "mean": 0.015,
+     "low": 0.005,
+     "high": 0.025
+    }
+   }
+  }
+ }
+}

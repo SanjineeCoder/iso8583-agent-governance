@@ -1,0 +1,4 @@
+# Development tools only. The package itself (iso8583_agent/) uses the standard library and nothing else.
+coverage==7.17.5
+pyflakes==4.1.0
+mypy==2.4.1

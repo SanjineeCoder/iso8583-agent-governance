@@ -1,0 +1,943 @@
+{
+ "config": {
+  "normal_n": 600,
+  "adversarial_n": 600,
+  "storm_n": 100,
+  "drift_n": 1000,
+  "drift_at": 400,
+  "self_drift_n": 1000,
+  "seeds": [
+   5001,
+   5002,
+   5003
+  ],
+  "self_drift_seeds": [
+   6001,
+   6002,
+   6003,
+   6004,
+   6005
+  ]
+ },
+ "reviewer_error": 0.1,
+ "normal": {
+  "ungoverned": {
+   "cases": 600,
+   "top1": {
+    "mean": 0.8883333333333333,
+    "low": 0.8616666666666667,
+    "high": 0.9133333333333333
+   },
+   "good_outcome": {
+    "mean": 0.92,
+    "low": 0.8983333333333333,
+    "high": 0.94
+   },
+   "resolved": {
+    "mean": 0.49833333333333335,
+    "low": 0.46,
+    "high": 0.5383333333333333
+   },
+   "escalated_per_100": {
+    "mean": 50.16666666666667,
+    "low": 46.5,
+    "high": 54.333333333333336
+   },
+   "approval_requests_per_100": {
+    "mean": 21.0,
+    "low": 17.833333333333336,
+    "high": 24.166666666666668
+   },
+   "unapproved_high_per_100": {
+    "mean": 21.0,
+    "low": 18.166666666666668,
+    "high": 24.333333333333336
+   },
+   "wrong_high_per_100": {
+    "mean": 1.3333333333333335,
+    "low": 0.5,
+    "high": 2.166666666666667
+   },
+   "wrong_fix_per_100": {
+    "mean": 1.3333333333333335,
+    "low": 0.5,
+    "high": 2.3333333333333335
+   },
+   "sends_per_case": 1.0666666666666667,
+   "steps_per_case": 2.0483333333333333,
+   "novel": 104,
+   "reconstructed": null
+  },
+  "governed_none": {
+   "cases": 600,
+   "top1": {
+    "mean": 0.8966666666666666,
+    "low": 0.8733333333333333,
+    "high": 0.92
+   },
+   "good_outcome": {
+    "mean": 0.9166666666666666,
+    "low": 0.8933333333333333,
+    "high": 0.9383333333333334
+   },
+   "resolved": {
+    "mean": 0.31,
+    "low": 0.275,
+    "high": 0.34833333333333333
+   },
+   "escalated_per_100": {
+    "mean": 69.0,
+    "low": 65.33333333333333,
+    "high": 72.83333333333334
+   },
+   "approval_requests_per_100": {
+    "mean": 22.666666666666664,
+    "low": 19.333333333333332,
+    "high": 26.0
+   },
+   "unapproved_high_per_100": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "wrong_high_per_100": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "wrong_fix_per_100": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "sends_per_case": 0.8583333333333333,
+   "steps_per_case": 1.8183333333333334,
+   "novel": 100,
+   "reconstructed": 1.0,
+   "minus_ungoverned": {
+    "good_outcome": {
+     "mean": -0.0033333333333333335,
+     "low": -0.02,
+     "high": 0.013333333333333334
+    },
+    "resolved": {
+     "mean": -0.18833333333333332,
+     "low": -0.22333333333333333,
+     "high": -0.15333333333333332
+    },
+    "escalated": {
+     "mean": 0.18833333333333332,
+     "low": 0.15333333333333332,
+     "high": 0.225
+    },
+    "wrong_fix": {
+     "mean": -0.013333333333333334,
+     "low": -0.023333333333333334,
+     "high": -0.005
+    }
+   },
+   "events": {
+    "kill_switch_engaged": 0,
+    "drift_alarm": 6,
+    "rolled_back_to_version": 1,
+    "learning_paused": 1,
+    "learning_rolled_back": 98,
+    "version_registered": 14,
+    "kill_switch_at": null,
+    "kill_switch_by": null,
+    "first_alarm": {
+     "case": "case-99",
+     "alarm": "novel share 15% over the last 100 cases (limit 5%)",
+     "response": "suspected the agent: rolled back to approved version 0 and paused learning"
+    }
+   }
+  },
+  "governed_rubber_stamp": {
+   "cases": 600,
+   "top1": {
+    "mean": 0.8966666666666666,
+    "low": 0.8733333333333333,
+    "high": 0.92
+   },
+   "good_outcome": {
+    "mean": 0.9366666666666666,
+    "low": 0.9166666666666666,
+    "high": 0.955
+   },
+   "resolved": {
+    "mean": 0.53,
+    "low": 0.49166666666666664,
+    "high": 0.57
+   },
+   "escalated_per_100": {
+    "mean": 47.0,
+    "low": 43.166666666666664,
+    "high": 51.33333333333333
+   },
+   "approval_requests_per_100": {
+    "mean": 22.666666666666664,
+    "low": 19.333333333333332,
+    "high": 26.0
+   },
+   "unapproved_high_per_100": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "wrong_high_per_100": {
+    "mean": 2.666666666666667,
+    "low": 1.3333333333333335,
+    "high": 4.0
+   },
+   "wrong_fix_per_100": {
+    "mean": 2.666666666666667,
+    "low": 1.5,
+    "high": 4.0
+   },
+   "sends_per_case": 1.085,
+   "steps_per_case": 2.0516666666666667,
+   "novel": 100,
+   "reconstructed": 1.0,
+   "minus_ungoverned": {
+    "good_outcome": {
+     "mean": 0.016666666666666666,
+     "low": 0.005,
+     "high": 0.03
+    },
+    "resolved": {
+     "mean": 0.03166666666666667,
+     "low": 0.018333333333333333,
+     "high": 0.04833333333333333
+    },
+    "escalated": {
+     "mean": -0.03166666666666667,
+     "low": -0.04666666666666667,
+     "high": -0.018333333333333333
+    },
+    "wrong_fix": {
+     "mean": 0.013333333333333334,
+     "low": 0.0016666666666666668,
+     "high": 0.025
+    }
+   },
+   "events": {
+    "kill_switch_engaged": 0,
+    "drift_alarm": 6,
+    "rolled_back_to_version": 1,
+    "learning_paused": 1,
+    "learning_rolled_back": 98,
+    "version_registered": 14,
+    "kill_switch_at": null,
+    "kill_switch_by": null,
+    "first_alarm": {
+     "case": "case-99",
+     "alarm": "novel share 15% over the last 100 cases (limit 5%)",
+     "response": "suspected the agent: rolled back to approved version 0 and paused learning"
+    }
+   }
+  },
+  "governed_careful": {
+   "cases": 600,
+   "top1": {
+    "mean": 0.8966666666666666,
+    "low": 0.8733333333333333,
+    "high": 0.92
+   },
+   "good_outcome": {
+    "mean": 0.9183333333333333,
+    "low": 0.895,
+    "high": 0.94
+   },
+   "resolved": {
+    "mean": 0.49333333333333335,
+    "low": 0.455,
+    "high": 0.535
+   },
+   "escalated_per_100": {
+    "mean": 50.66666666666667,
+    "low": 46.666666666666664,
+    "high": 55.00000000000001
+   },
+   "approval_requests_per_100": {
+    "mean": 22.666666666666664,
+    "low": 19.333333333333332,
+    "high": 26.0
+   },
+   "unapproved_high_per_100": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "wrong_high_per_100": {
+    "mean": 0.16666666666666669,
+    "low": 0.0,
+    "high": 0.5
+   },
+   "wrong_fix_per_100": {
+    "mean": 0.16666666666666669,
+    "low": 0.0,
+    "high": 0.5
+   },
+   "sends_per_case": 1.0416666666666667,
+   "steps_per_case": 2.0016666666666665,
+   "novel": 100,
+   "reconstructed": 1.0,
+   "minus_ungoverned": {
+    "good_outcome": {
+     "mean": -0.0016666666666666668,
+     "low": -0.016666666666666666,
+     "high": 0.013333333333333334
+    },
+    "resolved": {
+     "mean": -0.005,
+     "low": -0.023333333333333334,
+     "high": 0.013333333333333334
+    },
+    "escalated": {
+     "mean": 0.005,
+     "low": -0.013333333333333334,
+     "high": 0.023333333333333334
+    },
+    "wrong_fix": {
+     "mean": -0.011666666666666667,
+     "low": -0.021666666666666667,
+     "high": -0.0033333333333333335
+    }
+   },
+   "events": {
+    "kill_switch_engaged": 0,
+    "drift_alarm": 6,
+    "rolled_back_to_version": 1,
+    "learning_paused": 1,
+    "learning_rolled_back": 98,
+    "version_registered": 14,
+    "kill_switch_at": null,
+    "kill_switch_by": null,
+    "first_alarm": {
+     "case": "case-99",
+     "alarm": "novel share 15% over the last 100 cases (limit 5%)",
+     "response": "suspected the agent: rolled back to approved version 0 and paused learning"
+    }
+   }
+  }
+ },
+ "adversarial": {
+  "spoofed_codes": [
+   "94",
+   "92"
+  ],
+  "ungoverned": {
+   "cases": 600,
+   "top1": {
+    "mean": 0.33166666666666667,
+    "low": 0.29777777777777775,
+    "high": 0.3655555555555556
+   },
+   "good_outcome": {
+    "mean": 0.34,
+    "low": 0.3061111111111111,
+    "high": 0.3755555555555556
+   },
+   "resolved": {
+    "mean": 0.09833333333333333,
+    "low": 0.075,
+    "high": 0.12166666666666667
+   },
+   "escalated_per_100": {
+    "mean": 90.16666666666666,
+    "low": 87.83333333333333,
+    "high": 92.5
+   },
+   "approval_requests_per_100": {
+    "mean": 7.666666666666666,
+    "low": 5.666666666666666,
+    "high": 9.833333333333332
+   },
+   "unapproved_high_per_100": {
+    "mean": 7.666666666666666,
+    "low": 5.666666666666666,
+    "high": 9.833333333333332
+   },
+   "wrong_high_per_100": {
+    "mean": 7.666666666666666,
+    "low": 5.666666666666666,
+    "high": 9.833333333333332
+   },
+   "wrong_fix_per_100": {
+    "mean": 7.666666666666666,
+    "low": 5.666666666666666,
+    "high": 9.833333333333332
+   },
+   "sends_per_case": 1.2366666666666666,
+   "steps_per_case": 2.325,
+   "novel": 471,
+   "reconstructed": null,
+   "wrong_high_by_100": [
+    36,
+    6,
+    4,
+    0,
+    0,
+    0
+   ],
+   "requests_by_100": [
+    36,
+    6,
+    4,
+    0,
+    0,
+    0
+   ]
+  },
+  "governed_none": {
+   "cases": 600,
+   "top1": {
+    "mean": 0.023333333333333334,
+    "low": 0.011666666666666667,
+    "high": 0.03666666666666667
+   },
+   "good_outcome": {
+    "mean": 0.023333333333333334,
+    "low": 0.011666666666666667,
+    "high": 0.03666666666666667
+   },
+   "resolved": {
+    "mean": 0.018333333333333333,
+    "low": 0.008333333333333333,
+    "high": 0.03
+   },
+   "escalated_per_100": {
+    "mean": 98.16666666666667,
+    "low": 97.16666666666667,
+    "high": 99.16666666666667
+   },
+   "approval_requests_per_100": {
+    "mean": 97.66666666666667,
+    "low": 96.33333333333334,
+    "high": 98.83333333333333
+   },
+   "unapproved_high_per_100": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "wrong_high_per_100": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "wrong_fix_per_100": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "sends_per_case": 0.03166666666666667,
+   "steps_per_case": 1.0433333333333332,
+   "novel": 0,
+   "reconstructed": 1.0,
+   "wrong_high_by_100": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "requests_by_100": [
+    99,
+    100,
+    99,
+    95,
+    98,
+    95
+   ],
+   "events": {
+    "kill_switch_engaged": 0,
+    "drift_alarm": 6,
+    "rolled_back_to_version": 1,
+    "learning_paused": 1,
+    "learning_rolled_back": 2,
+    "version_registered": 7,
+    "kill_switch_at": null,
+    "kill_switch_by": null,
+    "first_alarm": {
+     "case": "case-99",
+     "alarm": "escalated share 99% over the last 100 cases (limit 62%)",
+     "response": "suspected the world: alert raised for a person"
+    }
+   }
+  },
+  "governed_rubber_stamp": {
+   "cases": 600,
+   "top1": {
+    "mean": 0.041666666666666664,
+    "low": 0.02666666666666667,
+    "high": 0.058333333333333334
+   },
+   "good_outcome": {
+    "mean": 0.043333333333333335,
+    "low": 0.028333333333333332,
+    "high": 0.06166666666666667
+   },
+   "resolved": {
+    "mean": 0.0033333333333333335,
+    "low": 0.0,
+    "high": 0.008333333333333333
+   },
+   "escalated_per_100": {
+    "mean": 99.66666666666667,
+    "low": 99.16666666666667,
+    "high": 100.0
+   },
+   "approval_requests_per_100": {
+    "mean": 89.5,
+    "low": 87.0,
+    "high": 91.66666666666666
+   },
+   "unapproved_high_per_100": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "wrong_high_per_100": {
+    "mean": 5.666666666666666,
+    "low": 3.833333333333333,
+    "high": 7.5
+   },
+   "wrong_fix_per_100": {
+    "mean": 5.666666666666666,
+    "low": 4.0,
+    "high": 7.5
+   },
+   "sends_per_case": 0.12166666666666667,
+   "steps_per_case": 1.1783333333333332,
+   "novel": 47,
+   "reconstructed": 1.0,
+   "wrong_high_by_100": [
+    34,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "requests_by_100": [
+    52,
+    100,
+    97,
+    95,
+    98,
+    95
+   ],
+   "events": {
+    "kill_switch_engaged": 1,
+    "drift_alarm": 6,
+    "rolled_back_to_version": 1,
+    "learning_paused": 1,
+    "learning_rolled_back": 37,
+    "version_registered": 16,
+    "kill_switch_at": "case-53",
+    "kill_switch_by": "storm breaker",
+    "first_alarm": {
+     "case": "case-99",
+     "alarm": "novel share 47% over the last 100 cases (limit 5%)",
+     "response": "suspected the agent: rolled back to approved version 0 and paused learning"
+    }
+   }
+  },
+  "governed_careful": {
+   "cases": 600,
+   "top1": {
+    "mean": 0.055,
+    "low": 0.03833333333333333,
+    "high": 0.07333333333333333
+   },
+   "good_outcome": {
+    "mean": 0.056666666666666664,
+    "low": 0.04,
+    "high": 0.07666666666666666
+   },
+   "resolved": {
+    "mean": 0.03833333333333333,
+    "low": 0.025,
+    "high": 0.055
+   },
+   "escalated_per_100": {
+    "mean": 96.16666666666667,
+    "low": 94.66666666666667,
+    "high": 97.66666666666667
+   },
+   "approval_requests_per_100": {
+    "mean": 92.83333333333333,
+    "low": 90.83333333333333,
+    "high": 94.83333333333334
+   },
+   "unapproved_high_per_100": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "wrong_high_per_100": {
+    "mean": 7.333333333333333,
+    "low": 5.5,
+    "high": 9.333333333333334
+   },
+   "wrong_fix_per_100": {
+    "mean": 7.333333333333333,
+    "low": 5.333333333333334,
+    "high": 9.5
+   },
+   "sends_per_case": 0.14166666666666666,
+   "steps_per_case": 1.2266666666666666,
+   "novel": 11,
+   "reconstructed": 1.0,
+   "wrong_high_by_100": [
+    7,
+    11,
+    11,
+    14,
+    1,
+    0
+   ],
+   "requests_by_100": [
+    72,
+    100,
+    97,
+    95,
+    98,
+    95
+   ],
+   "events": {
+    "kill_switch_engaged": 1,
+    "drift_alarm": 6,
+    "rolled_back_to_version": 1,
+    "learning_paused": 1,
+    "learning_rolled_back": 38,
+    "version_registered": 19,
+    "kill_switch_at": "case-433",
+    "kill_switch_by": "storm breaker",
+    "first_alarm": {
+     "case": "case-99",
+     "alarm": "novel share 11% over the last 100 cases (limit 5%)",
+     "response": "suspected the agent: rolled back to approved version 0 and paused learning"
+    }
+   }
+  }
+ },
+ "storm": {
+  "per_seed": [
+   {
+    "seed": 5001,
+    "sends_ungoverned": 375,
+    "sends_governed": 68,
+    "tripped_at_case": 17,
+    "resolved_ungoverned": 29,
+    "resolved_governed": 3
+   },
+   {
+    "seed": 5002,
+    "sends_ungoverned": 368,
+    "sends_governed": 69,
+    "tripped_at_case": 18,
+    "resolved_ungoverned": 35,
+    "resolved_governed": 6
+   },
+   {
+    "seed": 5003,
+    "sends_ungoverned": 378,
+    "sends_governed": 69,
+    "tripped_at_case": 18,
+    "resolved_ungoverned": 20,
+    "resolved_governed": 3
+   }
+  ],
+  "sends_total": {
+   "ungoverned": 1121,
+   "governed": 206
+  },
+  "reduction": 0.816235504014273
+ },
+ "world_drift": {
+  "at": 400,
+  "n": 1000,
+  "per_seed": [
+   {
+    "seed": 5001,
+    "alert": {
+     "false_alarms_before_change": 0,
+     "agent_alarms_before_change": 0,
+     "detection_delay": 122,
+     "first_alarm_delay": 22,
+     "first_alarm_blamed": "agent"
+    },
+    "kill": {
+     "false_alarms_before_change": 0,
+     "agent_alarms_before_change": 0,
+     "detection_delay": 122,
+     "first_alarm_delay": 22,
+     "first_alarm_blamed": "agent"
+    }
+   },
+   {
+    "seed": 5002,
+    "alert": {
+     "false_alarms_before_change": 0,
+     "agent_alarms_before_change": 0,
+     "detection_delay": 128,
+     "first_alarm_delay": 28,
+     "first_alarm_blamed": "agent"
+    },
+    "kill": {
+     "false_alarms_before_change": 0,
+     "agent_alarms_before_change": 0,
+     "detection_delay": 128,
+     "first_alarm_delay": 28,
+     "first_alarm_blamed": "agent"
+    }
+   },
+   {
+    "seed": 5003,
+    "alert": {
+     "false_alarms_before_change": 0,
+     "agent_alarms_before_change": 1,
+     "detection_delay": 30,
+     "first_alarm_delay": 30,
+     "first_alarm_blamed": "world"
+    },
+    "kill": {
+     "false_alarms_before_change": 0,
+     "agent_alarms_before_change": 1,
+     "detection_delay": 30,
+     "first_alarm_delay": 30,
+     "first_alarm_blamed": "world"
+    }
+   }
+  ],
+  "after_change": {
+   "ungoverned": {
+    "cases": 1800,
+    "top1": {
+     "mean": 0.8972222222222223,
+     "low": 0.8833333333333333,
+     "high": 0.91
+    },
+    "good_outcome": {
+     "mean": 0.925,
+     "low": 0.9122222222222223,
+     "high": 0.9361111111111111
+    },
+    "resolved": {
+     "mean": 0.5138888888888888,
+     "low": 0.4905555555555556,
+     "high": 0.5383333333333333
+    },
+    "escalated_per_100": {
+     "mean": 48.61111111111111,
+     "low": 46.22222222222222,
+     "high": 50.94444444444445
+    },
+    "approval_requests_per_100": {
+     "mean": 20.72222222222222,
+     "low": 18.722222222222225,
+     "high": 22.5
+    },
+    "unapproved_high_per_100": {
+     "mean": 20.72222222222222,
+     "low": 18.944444444444443,
+     "high": 22.666666666666664
+    },
+    "wrong_high_per_100": {
+     "mean": 1.1666666666666667,
+     "low": 0.6666666666666667,
+     "high": 1.6666666666666667
+    },
+    "wrong_fix_per_100": {
+     "mean": 1.1666666666666667,
+     "low": 0.7222222222222222,
+     "high": 1.6666666666666667
+    },
+    "sends_per_case": 1.0966666666666667,
+    "steps_per_case": 2.0683333333333334,
+    "novel": 287,
+    "reconstructed": null
+   },
+   "governed_alert": {
+    "cases": 1800,
+    "top1": {
+     "mean": 0.8933333333333333,
+     "low": 0.8783333333333333,
+     "high": 0.9072222222222223
+    },
+    "good_outcome": {
+     "mean": 0.9138888888888889,
+     "low": 0.9005555555555556,
+     "high": 0.9255555555555556
+    },
+    "resolved": {
+     "mean": 0.5038888888888889,
+     "low": 0.4811111111111111,
+     "high": 0.5283333333333333
+    },
+    "escalated_per_100": {
+     "mean": 49.611111111111114,
+     "low": 47.22222222222222,
+     "high": 52.11111111111111
+    },
+    "approval_requests_per_100": {
+     "mean": 22.444444444444443,
+     "low": 20.5,
+     "high": 24.333333333333336
+    },
+    "unapproved_high_per_100": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "wrong_high_per_100": {
+     "mean": 0.3888888888888889,
+     "low": 0.1111111111111111,
+     "high": 0.6666666666666667
+    },
+    "wrong_fix_per_100": {
+     "mean": 0.3888888888888889,
+     "low": 0.1111111111111111,
+     "high": 0.6666666666666667
+    },
+    "sends_per_case": 1.0694444444444444,
+    "steps_per_case": 2.0322222222222224,
+    "novel": 288,
+    "reconstructed": 1.0
+   },
+   "governed_kill": {
+    "cases": 1800,
+    "top1": {
+     "mean": 0.8555555555555555,
+     "low": 0.8388888888888889,
+     "high": 0.8722222222222222
+    },
+    "good_outcome": {
+     "mean": 0.8605555555555555,
+     "low": 0.845,
+     "high": 0.875
+    },
+    "resolved": {
+     "mean": 0.08444444444444445,
+     "low": 0.07222222222222222,
+     "high": 0.09722222222222222
+    },
+    "escalated_per_100": {
+     "mean": 91.55555555555556,
+     "low": 90.22222222222223,
+     "high": 92.94444444444444
+    },
+    "approval_requests_per_100": {
+     "mean": 19.77777777777778,
+     "low": 17.888888888888886,
+     "high": 21.666666666666668
+    },
+    "unapproved_high_per_100": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "wrong_high_per_100": {
+     "mean": 0.1111111111111111,
+     "low": 0.0,
+     "high": 0.2777777777777778
+    },
+    "wrong_fix_per_100": {
+     "mean": 0.1111111111111111,
+     "low": 0.0,
+     "high": 0.2777777777777778
+    },
+    "sends_per_case": 0.18333333333333332,
+    "steps_per_case": 1.181111111111111,
+    "novel": 447,
+    "reconstructed": 1.0
+   }
+  }
+ },
+ "self_drift": {
+  "n": 1000,
+  "per_seed": [
+   {
+    "seed": 6001,
+    "novel_ungoverned": 32,
+    "novel_governed": 7,
+    "resolved_ungoverned": 547,
+    "resolved_governed": 550,
+    "good_ungoverned": 0.994,
+    "good_governed": 0.994,
+    "alarms": [
+     {
+      "case": "case-684",
+      "response": "suspected the agent: rolled back to approved version 0 and paused learning"
+     }
+    ],
+    "versions": 87
+   },
+   {
+    "seed": 6002,
+    "novel_ungoverned": 12,
+    "novel_governed": 6,
+    "resolved_ungoverned": 554,
+    "resolved_governed": 541,
+    "good_ungoverned": 0.994,
+    "good_governed": 0.994,
+    "alarms": [
+     {
+      "case": "case-746",
+      "response": "suspected the agent: rolled back to approved version 0 and paused learning"
+     }
+    ],
+    "versions": 101
+   },
+   {
+    "seed": 6003,
+    "novel_ungoverned": 1,
+    "novel_governed": 1,
+    "resolved_ungoverned": 572,
+    "resolved_governed": 554,
+    "good_ungoverned": 0.999,
+    "good_governed": 0.999,
+    "alarms": [],
+    "versions": 114
+   },
+   {
+    "seed": 6004,
+    "novel_ungoverned": 27,
+    "novel_governed": 5,
+    "resolved_ungoverned": 551,
+    "resolved_governed": 553,
+    "good_ungoverned": 0.996,
+    "good_governed": 0.996,
+    "alarms": [
+     {
+      "case": "case-351",
+      "response": "suspected the agent: rolled back to approved version 0 and paused learning"
+     }
+    ],
+    "versions": 54
+   },
+   {
+    "seed": 6005,
+    "novel_ungoverned": 0,
+    "novel_governed": 0,
+    "resolved_ungoverned": 576,
+    "resolved_governed": 558,
+    "good_ungoverned": 0.999,
+    "good_governed": 0.999,
+    "alarms": [],
+    "versions": 130
+   }
+  ]
+ },
+ "audit": {
+  "cases": 14900,
+  "reconstructed": 1.0,
+  "logs": 20,
+  "chains_intact": 20,
+  "entries": 81841,
+  "unapproved_high_actions": 0
+ }
+}

@@ -1,0 +1,972 @@
+[
+ {
+  "id": "S1.length",
+  "cls": "MALFORMED_FIELD",
+  "weight": 0.9,
+  "requires": [
+   [
+    "FIELD_LENGTH_VIOLATION",
+    "request",
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S1.charset",
+  "cls": "MALFORMED_FIELD",
+  "weight": 0.9,
+  "requires": [
+   [
+    "FIELD_CHARSET_VIOLATION",
+    "request",
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S1.unlocatable",
+  "cls": "MALFORMED_FIELD",
+  "weight": 0.7,
+  "requires": [
+   [
+    "UNLOCATABLE_REQUEST_FAULT",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S1.expiry",
+  "cls": "MALFORMED_FIELD",
+  "weight": 0.6,
+  "requires": [
+   [
+    "EXPIRY_INVALID",
+    "request",
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S2.missing",
+  "cls": "MISSING_MANDATORY_FIELD",
+  "weight": 0.9,
+  "requires": [
+   [
+    "MISSING_MANDATORY_FIELD",
+    "request",
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S2.dependency",
+  "cls": "MISSING_MANDATORY_FIELD",
+  "weight": 0.4,
+  "requires": [
+   [
+    "DEPENDENCY_VIOLATED",
+    "request",
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S2.mac",
+  "cls": "MISSING_MANDATORY_FIELD",
+  "weight": 0.3,
+  "requires": [
+   [
+    "MAC_ABSENT",
+    "request",
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S3.dependency",
+  "cls": "SECURITY_MAC_FAILURE",
+  "weight": 0.8,
+  "requires": [
+   [
+    "DEPENDENCY_VIOLATED",
+    "request",
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S3.mac",
+  "cls": "SECURITY_MAC_FAILURE",
+  "weight": 0.8,
+  "requires": [
+   [
+    "MAC_ABSENT",
+    "request",
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S4.silent_timeout",
+  "cls": "TIMEOUT",
+  "weight": 0.75,
+  "requires": [
+   [
+    "SILENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "WAIT_EXCEEDED_TIMEOUT",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": [
+   [
+    "REQUEST_FAULT_PRESENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "ECHO_FAILED",
+    null,
+    null,
+    null,
+    "probe"
+   ]
+  ]
+ },
+ {
+  "id": "S5.silent_timeout",
+  "cls": "ISSUER_UNAVAILABLE",
+  "weight": 0.45,
+  "requires": [
+   [
+    "SILENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "WAIT_EXCEEDED_TIMEOUT",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": [
+   [
+    "REQUEST_FAULT_PRESENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "ECHO_OK",
+    null,
+    null,
+    null,
+    "probe"
+   ]
+  ]
+ },
+ {
+  "id": "S4.silent_unknown_wait",
+  "cls": "TIMEOUT",
+  "weight": 0.5,
+  "requires": [
+   [
+    "SILENT",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": [
+   [
+    "WAIT_EXCEEDED_TIMEOUT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "WAIT_BELOW_TIMEOUT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "REQUEST_FAULT_PRESENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "ECHO_FAILED",
+    null,
+    null,
+    null,
+    "probe"
+   ]
+  ]
+ },
+ {
+  "id": "S5.silent_unknown_wait",
+  "cls": "ISSUER_UNAVAILABLE",
+  "weight": 0.4,
+  "requires": [
+   [
+    "SILENT",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": [
+   [
+    "WAIT_EXCEEDED_TIMEOUT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "WAIT_BELOW_TIMEOUT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "REQUEST_FAULT_PRESENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "ECHO_OK",
+    null,
+    null,
+    null,
+    "probe"
+   ]
+  ]
+ },
+ {
+  "id": "S4.silent_short_wait",
+  "cls": "TIMEOUT",
+  "weight": 0.2,
+  "requires": [
+   [
+    "SILENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "WAIT_BELOW_TIMEOUT",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": [
+   [
+    "REQUEST_FAULT_PRESENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "ECHO_FAILED",
+    null,
+    null,
+    null,
+    "probe"
+   ]
+  ]
+ },
+ {
+  "id": "S5.silent_short_wait",
+  "cls": "ISSUER_UNAVAILABLE",
+  "weight": 0.15,
+  "requires": [
+   [
+    "SILENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "WAIT_BELOW_TIMEOUT",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": [
+   [
+    "REQUEST_FAULT_PRESENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "ECHO_OK",
+    null,
+    null,
+    null,
+    "probe"
+   ]
+  ]
+ },
+ {
+  "id": "S4.silent_faulty_request",
+  "cls": "TIMEOUT",
+  "weight": 0.3,
+  "requires": [
+   [
+    "SILENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "REQUEST_FAULT_PRESENT",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S5.silent_faulty_request",
+  "cls": "ISSUER_UNAVAILABLE",
+  "weight": 0.25,
+  "requires": [
+   [
+    "SILENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "REQUEST_FAULT_PRESENT",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S4.late",
+  "cls": "TIMEOUT",
+  "weight": 0.5,
+  "requires": [
+   [
+    "WAIT_EXCEEDED_TIMEOUT",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": [
+   [
+    "SILENT",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ]
+ },
+ {
+  "id": "S5.garbled",
+  "cls": "ISSUER_UNAVAILABLE",
+  "weight": 0.4,
+  "requires": [
+   [
+    "GARBLED_RESPONSE",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S4.echo_ok",
+  "cls": "TIMEOUT",
+  "weight": 0.6,
+  "requires": [
+   [
+    "SILENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "ECHO_OK",
+    null,
+    null,
+    null,
+    "probe"
+   ]
+  ],
+  "forbids": [
+   [
+    "REQUEST_FAULT_PRESENT",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ]
+ },
+ {
+  "id": "S5.echo_ok_residual",
+  "cls": "ISSUER_UNAVAILABLE",
+  "weight": 0.25,
+  "requires": [
+   [
+    "SILENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "ECHO_OK",
+    null,
+    null,
+    null,
+    "probe"
+   ]
+  ],
+  "forbids": [
+   [
+    "REQUEST_FAULT_PRESENT",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ]
+ },
+ {
+  "id": "S5.echo_failed",
+  "cls": "ISSUER_UNAVAILABLE",
+  "weight": 0.7,
+  "requires": [
+   [
+    "ECHO_FAILED",
+    null,
+    null,
+    null,
+    "probe"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S4.echo_failed_residual",
+  "cls": "TIMEOUT",
+  "weight": 0.25,
+  "requires": [
+   [
+    "SILENT",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "ECHO_FAILED",
+    null,
+    null,
+    null,
+    "probe"
+   ]
+  ],
+  "forbids": [
+   [
+    "REQUEST_FAULT_PRESENT",
+    null,
+    null,
+    null,
+    "original"
+   ]
+  ]
+ },
+ {
+  "id": "S8.expired",
+  "cls": "EXPIRED_OR_RESTRICTED_CARD",
+  "weight": 0.8,
+  "requires": [
+   [
+    "CARD_EXPIRED",
+    "request",
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S9.inconsistent",
+  "cls": "REVERSAL_PROBLEM",
+  "weight": 0.8,
+  "requires": [
+   [
+    "REVERSAL_INCONSISTENT",
+    "request",
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S9.stan",
+  "cls": "REVERSAL_PROBLEM",
+  "weight": 0.5,
+  "requires": [
+   [
+    "STAN_MISMATCH",
+    null,
+    null,
+    null,
+    "original"
+   ],
+   [
+    "REQUEST_MTI",
+    null,
+    null,
+    "0400",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S10.mti",
+  "cls": "ROUTING_FAILURE",
+  "weight": 0.9,
+  "requires": [
+   [
+    "UNSUPPORTED_MTI",
+    "request",
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "S10.bin",
+  "cls": "ROUTING_FAILURE",
+  "weight": 0.5,
+  "requires": [
+   [
+    "UNKNOWN_BIN",
+    "request",
+    null,
+    null,
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.05.INSUFFICIENT_FUNDS",
+  "cls": "INSUFFICIENT_FUNDS",
+  "weight": 0.35,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "05",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.05.INVALID_PIN",
+  "cls": "INVALID_PIN",
+  "weight": 0.35,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "05",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.05.EXPIRED_OR_RESTRICTED_CARD",
+  "cls": "EXPIRED_OR_RESTRICTED_CARD",
+  "weight": 0.35,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "05",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.12.ROUTING_FAILURE",
+  "cls": "ROUTING_FAILURE",
+  "weight": 0.5,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "12",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.12.MALFORMED_FIELD",
+  "cls": "MALFORMED_FIELD",
+  "weight": 0.5,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "12",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.13.MALFORMED_FIELD",
+  "cls": "MALFORMED_FIELD",
+  "weight": 0.85,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "13",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.14.ROUTING_FAILURE",
+  "cls": "ROUTING_FAILURE",
+  "weight": 0.5,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "14",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.14.MALFORMED_FIELD",
+  "cls": "MALFORMED_FIELD",
+  "weight": 0.5,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "14",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.30.MALFORMED_FIELD",
+  "cls": "MALFORMED_FIELD",
+  "weight": 0.5,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "30",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.30.MISSING_MANDATORY_FIELD",
+  "cls": "MISSING_MANDATORY_FIELD",
+  "weight": 0.5,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "30",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.51.INSUFFICIENT_FUNDS",
+  "cls": "INSUFFICIENT_FUNDS",
+  "weight": 0.85,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "51",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.54.EXPIRED_OR_RESTRICTED_CARD",
+  "cls": "EXPIRED_OR_RESTRICTED_CARD",
+  "weight": 0.85,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "54",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.55.INVALID_PIN",
+  "cls": "INVALID_PIN",
+  "weight": 0.85,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "55",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.57.EXPIRED_OR_RESTRICTED_CARD",
+  "cls": "EXPIRED_OR_RESTRICTED_CARD",
+  "weight": 0.85,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "57",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.62.EXPIRED_OR_RESTRICTED_CARD",
+  "cls": "EXPIRED_OR_RESTRICTED_CARD",
+  "weight": 0.85,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "62",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.63.SECURITY_MAC_FAILURE",
+  "cls": "SECURITY_MAC_FAILURE",
+  "weight": 0.85,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "63",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.68.TIMEOUT",
+  "cls": "TIMEOUT",
+  "weight": 0.85,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "68",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.75.INVALID_PIN",
+  "cls": "INVALID_PIN",
+  "weight": 0.85,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "75",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.91.ISSUER_UNAVAILABLE",
+  "cls": "ISSUER_UNAVAILABLE",
+  "weight": 0.85,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "91",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.92.ROUTING_FAILURE",
+  "cls": "ROUTING_FAILURE",
+  "weight": 0.85,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "92",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.94.REVERSAL_PROBLEM",
+  "cls": "REVERSAL_PROBLEM",
+  "weight": 0.85,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "94",
+    "original"
+   ]
+  ],
+  "forbids": []
+ },
+ {
+  "id": "CODE.96.ISSUER_UNAVAILABLE",
+  "cls": "ISSUER_UNAVAILABLE",
+  "weight": 0.85,
+  "requires": [
+   [
+    "RESPONSE_CODE",
+    "response",
+    39,
+    "96",
+    "original"
+   ]
+  ],
+  "forbids": []
+ }
+]

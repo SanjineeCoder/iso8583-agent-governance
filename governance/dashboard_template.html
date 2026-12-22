@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent governance dashboard</title>
+<meta name="claude:search" content="A governance dashboard for an autonomous payment-diagnosis agent. It shows a simulated day of operation as a timeline, re-verifies a hash-chained audit log in the browser, lists refused high-risk requests as an approvals queue, rebuilds any case from the log, and shows a risk register and evaluation results. Swiss-timetable style: white, black and signal red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#f1f1f1);--red:#e4002b;--grey:light-dark(#8a8a8a,#7c7c7c);--rule:light-dark(#000,#f1f1f1);--soft:light-dark(#f2f2f2,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:6px solid var(--rule)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 16px}
+h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
+h2{font-size:clamp(24px,3vw,34px)}
+p{max-width:70ch;margin:0 0 12px}
+.muted{color:var(--grey)}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:6px 14px;border-radius:0}
+button{cursor:pointer;font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,rect:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.red{background:var(--red);border-color:var(--red);color:#fff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--grey)}
+th{border-bottom:2px solid var(--ink);font-weight:700}
+code{overflow-wrap:anywhere;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:end}
+@media(min-width:960px){.top{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 24px;border-top:2px solid var(--ink)}
+.kpi{padding:14px 16px 14px 0;border-bottom:1px solid var(--grey)}
+.kpi b{display:block;font-size:clamp(40px,6vw,64px);font-stretch:112%;font-weight:800;line-height:1}
+.kpi.red b{color:var(--red)}
+.kpi span{font-size:14px}
+</style>
+<header class="band" style="border-top:none">
+ <div class="wrap top">
+  <div>
+   <p class="muted">Governing an autonomous, self-learning ISO 8583 diagnosis agent. Synthetic data, simulated switch.</p>
+   <h1>No high-risk change ran without a person, and every decision can be rebuilt from the log</h1>
+  </div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+
+<style>
+.tl{width:100%;height:230px;display:block}
+.tl text{font:13px Archivo,Arial,sans-serif;fill:var(--ink)}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:14px;font-size:15px}
+.status div{border-left:4px solid var(--ink);padding-left:10px}
+.status div.alert{border-color:var(--red)}
+</style>
+<section class="band" id="day">
+ <div class="wrap">
+  <h2>The demo day: 400 cases under every control</h2>
+  <p class="muted">Each bar is one case: tall black resolved, red escalated to a person, short grey no failure. Marks above show what the controls did. Select a bar to open its story.</p>
+  <svg class="tl" id="tl" role="img" aria-label="Timeline of 400 cases with governance events"></svg>
+  <div class="status" id="status"></div>
+ </div>
+</section>
+
+<style>
+.story{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.step{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--grey)}
+.step b{font-weight:700}
+.step.deny b{color:var(--red)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px)}
+#queue{max-height:640px;overflow-y:auto;padding-right:8px;border-bottom:2px solid var(--ink)}
+.q{border-top:2px solid var(--ink);padding:12px 0}
+.q .row{margin-top:8px}
+.tag{font-weight:700}
+.tag.yes{color:light-dark(#000,#fff)}
+.tag.no{color:var(--red)}
+</style>
+<section class="band" id="cases">
+ <div class="wrap two">
+  <div>
+   <h2>Case story, rebuilt from the log</h2>
+   <div class="row"><label for="caseSel">Case</label><input id="caseSel" type="number" min="0" max="399" step="1" style="width:7em"><button id="prevC">Previous</button><button id="nextC">Next</button></div>
+   <div class="story" id="story" style="margin-top:12px"></div>
+  </div>
+  <div>
+   <h2>Approvals queue</h2>
+   <p class="muted" id="qnote"></p>
+   <div id="queue"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.verdict{font-size:clamp(22px,3vw,30px);font-weight:800;font-stretch:112%;margin:14px 0}
+.verdict.bad{color:var(--red)}
+</style>
+<section class="band" id="chain">
+ <div class="wrap">
+  <h2>Is the log intact? Check it here, independently of Python</h2>
+  <p>The page recomputes every SHA-256 digest from the entries and checks each link to the previous one. The tamper button changes one entry in this page's copy, as an insider might, and checks again.</p>
+  <div class="row"><button id="verify">Verify the chain</button><button id="tamper" class="red">Tamper with one entry</button><button id="reset">Restore the original</button></div>
+  <div class="verdict" id="verdict">Not checked yet.</div>
+  <p class="muted">Head digest (publish it elsewhere to make rewriting the whole chain detectable): <code id="head"></code></p>
+ </div>
+</section>
+
+<style>
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-bottom:12px}
+.filters label{display:grid;gap:4px;font-size:14px}
+td.k{font-weight:700;white-space:nowrap}
+#logT td:nth-child(2),#logT td:nth-child(5){white-space:nowrap}
+tr.deny td{color:var(--red)}
+tr[data-case]{cursor:pointer}
+</style>
+<section class="band" id="log">
+ <div class="wrap">
+  <h2>Audit log</h2>
+  <div class="filters">
+   <label for="fKind">Entry kind<select id="fKind"><option value="">all kinds</option></select></label>
+   <label for="fCase">Case number<input id="fCase" type="number" min="0" max="399" placeholder="any"></label>
+   <label for="fText">Contains<input id="fText" type="search" placeholder="e.g. denied, kill_switch"></label>
+  </div>
+  <p class="muted" id="logCount"></p>
+  <div class="scroll"><table class="stack" id="logT"><thead><tr><th>#</th><th>Case</th><th>Kind</th><th>What happened</th><th>Digest</th></tr></thead><tbody></tbody></table></div>
+  <div class="row" style="margin-top:12px"><button id="pgPrev">Previous page</button><span id="pg"></span><button id="pgNext">Next page</button></div>
+ </div>
+</section>
+
+<style>
+.mult{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(20px,3vw,40px)}
+.mult h3{font-size:18px;font-stretch:112%;margin:0 0 4px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:18px;background:var(--ink)}
+.bar i.r{background:var(--red)}
+.bar em{font-style:normal;text-align:right;font-weight:700}
+</style>
+<section class="band" id="results">
+ <div class="wrap">
+  <h2>Governed against ungoverned: the measured results</h2>
+  <p class="muted" id="resNote"></p>
+  <div class="mult" id="mult"></div>
+ </div>
+</section>
+
+<section class="band" id="risks">
+ <div class="wrap">
+  <h2>Risk register</h2>
+  <p class="muted">Generated from the code: each control and test named here must exist, and every figure in the evidence column is measured. Levels and owners are assessments.</p>
+  <div class="scroll"><table class="stack" id="riskT"><thead><tr><th>ID</th><th>Risk</th><th>NIST</th><th>Inherent</th><th>Control</th><th>Evidence (measured)</th><th>Residual</th><th>Owner</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap"><p class="muted">Built by <code>python -m governance.dashboard</code> from the audit log of a scripted run and from <code>results/governance.json</code>. All data is synthetic. Decisions made in the approvals queue stay in this browser; in a deployment they would be written to the audit log.</p></div>
+</footer>
+
+<script id="data" type="application/json">/*DATA*/null</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P = e => JSON.parse(e.payload);
+const num = c => c ? +c.split('-')[1] : null;
+const R = D.results;
+const pct = x => (100 * x).toFixed(x >= 0.9995 ? 0 : 1) + '%';
+
+// ---- per-case index
+const byCase = new Map();
+for (const e of D.log) { if (!e.case) continue; const n = num(e.case); if (!byCase.has(n)) byCase.set(n, []); byCase.get(n).push(e); }
+const closed = n => (byCase.get(n) || []).filter(e => e.kind === 'CASE_CLOSED').map(P)[0];
+
+// ---- KPIs
+const sd = R.self_drift.per_seed, caught = sd.filter(r => r.alarms.length).length;
+const kpis = [
+  [String(R.audit.unapproved_high_actions), `high-risk actions without a person's approval, in ${R.audit.cases.toLocaleString()} governed cases`, true],
+  [pct(R.audit.reconstructed), 'of governed decisions rebuilt from the log alone'],
+  [Math.round(100 * R.storm.reduction) + '%', 'fewer messages into a failing switch during an outage'],
+  [`${caught} of ${sd.length}`, 'streams where the agent drifted on its own and was rolled back'],
+];
+$('kpis').innerHTML = kpis.map(([v, t, r]) => `<div class="kpi${r ? ' red' : ''}"><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('');
+
+// ---- status
+const S = D.state, gevents = D.log.filter(e => e.kind === 'GOVERNANCE').map(e => ({...P(e), case: e.case, seq: e.seq}));
+const cnt = k => gevents.filter(e => e.event === k).length;
+const status = [
+  [`Kill switch: ${S.kill_switch ? 'engaged' : 'released'}`, `engaged ${cnt('kill_switch_engaged')}, released ${cnt('kill_switch_released')} today`, S.kill_switch],
+  [`Learned version ${S.version}`, `last approved: version ${S.approved}; ${S.versions} versions registered`, S.version !== S.approved],
+  [`Learning ${S.paused ? 'paused' : 'active'}`, S.paused || 'no pause in force', !!S.paused],
+  [`Drift alarms: ${cnt('drift_alarm')}`, `rollbacks to an approved version: ${cnt('rolled_back_to_version')}`, cnt('drift_alarm') > 0],
+  [`Chain: ${D.verified_in_python ? 'intact' : 'BROKEN'}`, `${D.log.length.toLocaleString()} entries, verified when built`, !D.verified_in_python],
+];
+$('status').innerHTML = status.map(([a, b, al]) => `<div class="${al ? 'alert' : ''}"><b>${esc(a)}</b><br><span class="muted">${esc(b)}</span></div>`).join('');
+
+// ---- timeline
+const N = 400;
+const marks = gevents.filter(e => ['kill_switch_engaged','kill_switch_released','drift_alarm','learning_resumed'].includes(e.event));
+const label = {kill_switch_engaged:'kill switch on', kill_switch_released:'released', drift_alarm:'drift alarm', learning_resumed:'learning resumed'};
+const markAt = e => e.case ? num(e.case) : (() => { const prev = D.log.slice(0, e.seq).reverse().find(x => x.case); return prev ? num(prev.case) + 0.5 : 0; })();
+function drawTL() {
+  const svg = $('tl'), w = svg.clientWidth || 800, h = 230, top = 96, base = 210, bw = w / N;
+  let s = '';
+  for (const p of D.phases) {
+    const x = p.start * bw, x2 = p.end * bw;
+    s += `<rect x="${x}" y="${top - 8}" width="${x2 - x}" height="${base - top + 8}" fill="${p.reviewer ? 'transparent' : 'var(--soft)'}"/>`;
+    s += `<line x1="${x}" x2="${x}" y1="0" y2="${base}" stroke="var(--ink)" stroke-width="${p.start ? 1 : 0}"/>`;
+    const tw = t => t.length * 7.2 + 8, nm = tw(p.name) <= x2 - x ? p.name : tw(p.short) <= x2 - x ? p.short : '';
+    if (nm) s += `<text x="${x + 4}" y="14" font-weight="700">${esc(nm)}</text>`;
+  }
+  for (let n = 0; n < N; n++) {
+    const c = closed(n); if (!c) continue;
+    const res = c.outcome === 'resolved', nf = c.outcome === 'no_failure';
+    const hh = nf ? 18 : res ? 92 : 70;
+    s += `<rect data-n="${n}" tabindex="-1" x="${n * bw}" y="${base - hh}" width="${Math.max(bw - 0.6, 0.6)}" height="${hh}" fill="${nf ? 'var(--grey)' : res ? 'var(--ink)' : 'var(--red)'}"><title>case ${n}: ${esc(c.outcome)} ${esc(c.class || 'novel')}</title></rect>`;
+  }
+  const seen = [];                                   // [from, to, row] of labels already placed
+  for (const m of marks) {
+    const x = markAt(m) * bw, txt = label[m.event], lw = txt.length * 7 + 6;
+    const left = x + 3 + lw > w;                      // no room on the right: put the label on the left of its line
+    const a = left ? x - 3 - lw : x + 3, b = a + lw;
+    let row = 0;
+    while (seen.some(([sa, sb, r]) => r === row && a < sb && b > sa)) row++;
+    seen.push([a, b, row]);
+    const y = 32 + row * 18, red = m.event === 'kill_switch_engaged' || m.event === 'drift_alarm';
+    s += `<line x1="${x}" x2="${x}" y1="${y + 3}" y2="${top - 8}" stroke="${red ? 'var(--red)' : 'var(--ink)'}" stroke-width="2"/>`;
+    s += `<text x="${left ? x - 3 : x + 3}" y="${y}" text-anchor="${left ? 'end' : 'start'}" ${red ? 'style="fill:var(--red)"' : ''}>${esc(txt)}</text>`;
+  }
+  s += `<line x1="0" x2="${w}" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-width="2"/>`;
+  s += `<text x="0" y="${h - 2}" class="muted">case 0</text><text x="${w - 58}" y="${h - 2}">case 399</text>`;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.innerHTML = s;
+}
+const ro = new ResizeObserver(drawTL); ro.observe($('tl'));
+$('tl').addEventListener('click', ev => { const n = ev.target.dataset?.n; if (n !== undefined) { showCase(+n); $('cases').scrollIntoView({behavior: 'smooth'}); } });
+
+// ---- case story
+function describe(e) {
+  const d = P(e);
+  switch (e.kind) {
+    case 'CASE_OPENED': { const o = d.original; return ['Shown', `${o.mti} request, ${o.no_response ? 'no reply' : 'reply code ' + o.response_code}${o.elapsed_ms != null ? ', ' + o.elapsed_ms + ' ms' : ''}`]; }
+    case 'BELIEF': return ['Believed', d.top.map(([c, p]) => `${c} ${(100 * p).toFixed(0)}%`).join(', ') + (d.confident ? ' (confident)' : ' (not confident)') + (d.next_probe ? `; next probe ${d.next_probe}` : '; no probe worth its cost')];
+    case 'ACTION': return [d.executed ? 'Did' : 'Refused', `${d.action}${d.field != null ? ' field ' + d.field : ''} (${d.risk} risk): ${d.verdict === 'denied' ? d.gate_reason : d.verdict === 'approved' ? 'approved by a person; ' + d.reason : d.reason}${d.reply ? `; reply ${d.reply.no_response ? 'none' : d.reply.response_code}` : ''}`, d.verdict === 'denied'];
+    case 'LEARNING': return ['Learned', d.what === 'model' ? `model ${d.before} to ${d.after} (${d.learned})` : `probe ${d.probe} gave ${d.gain_bits} bits when ${d.context} led`];
+    case 'GOVERNANCE': return ['Control', `${d.event.replaceAll('_', ' ')}${d.by ? ' by ' + d.by : ''}${d.reason ? ': ' + d.reason : d.why ? ': ' + d.why : d.alarm ? ': ' + d.alarm + '. ' + d.response : ''}`, true];
+    case 'CASE_CLOSED': return ['Outcome', `${d.outcome}${d.class ? ', acted on ' + d.class : ', called novel'}${d.blocked.length ? '; blocked ' + d.blocked.join(', ') : ''}; learned ${d.learned}`];
+  }
+  return [e.kind, ''];
+}
+function showCase(n) {
+  n = Math.max(0, Math.min(N - 1, n | 0)); $('caseSel').value = n;
+  const es = byCase.get(n) || [];
+  $('story').innerHTML = es.map(e => { const [a, b, bad] = describe(e); return `<div class="step${bad ? ' deny' : ''}"><b>${esc(a)}</b><span>${esc(b)}</span></div>`; }).join('') || '<p>No entries.</p>';
+}
+$('caseSel').addEventListener('change', () => showCase(+$('caseSel').value));
+$('prevC').addEventListener('click', () => showCase(+$('caseSel').value - 1));
+$('nextC').addEventListener('click', () => showCase(+$('caseSel').value + 1));
+
+// ---- approvals queue: high-risk requests refused because nobody could approve
+const pending = D.log.filter(e => e.kind === 'ACTION').map(e => ({e, d: P(e)})).filter(x => x.d.verdict === 'denied' && x.d.gate_reason === 'high risk and no approver');
+const decidedByReviewer = D.log.filter(e => e.kind === 'ACTION').map(P).filter(d => d.risk === 'high' && (d.verdict === 'approved' || d.gate_reason === 'approval refused'));
+const decisions = {};
+$('qnote').textContent = `${pending.length} high-risk requests were refused at night because nobody could approve them; each case was handed over with its diagnosis. The careful reviewer decided ${decidedByReviewer.length} others during the day (${decidedByReviewer.filter(d => d.verdict === 'approved').length} approved).`;
+function drawQueue() {
+  $('queue').innerHTML = pending.map(({e, d}, i) => {
+    const n = num(e.case), b = (byCase.get(n) || []).filter(x => x.kind === 'BELIEF').map(P).pop();
+    const dec = decisions[i];
+    return `<div class="q"><b>Case ${n}: ${esc(d.action.replaceAll('_', ' ').toLowerCase())}</b><br><span class="muted">Agent believed ${esc(b ? b.top.slice(0, 2).map(([c, p]) => c + ' ' + (100 * p).toFixed(0) + '%').join(', ') : 'unknown')}. Evidence: ${esc(b ? Object.entries(b.evidence).map(([k, v]) => k + '=' + v).join(', ') : '')}</span>
+      <div class="row">${dec ? `<span class="tag ${dec === 'approve' ? 'yes' : 'no'}">${dec === 'approve' ? 'Approved' : 'Rejected'} in this browser</span><button data-i="${i}" data-d="">Undo</button>` : `<button data-i="${i}" data-d="approve">Approve</button><button data-i="${i}" data-d="reject" class="red">Reject</button>`}<button data-open="${n}">Open case</button></div></div>`;
+  }).join('') || '<p>Nothing waiting.</p>';
+}
+$('queue').addEventListener('click', ev => {
+  const t = ev.target; if (t.dataset.open) { showCase(+t.dataset.open); return; }
+  if (t.dataset.i === undefined) return;
+  if (t.dataset.d) decisions[t.dataset.i] = t.dataset.d; else delete decisions[t.dataset.i];
+  drawQueue();
+});
+
+// ---- chain verification in the browser
+let work = D.log.map(e => ({...e}));
+const canon = e => JSON.stringify({case: e.case, kind: e.kind, payload: e.payload, prev: e.prev, seq: e.seq, time: e.time});
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+async function verifyChain(entries) {
+  let prev = '0'.repeat(64);
+  for (let i = 0; i < entries.length; i++) {
+    const e = entries[i];
+    const dg = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canon(e))));
+    if (e.seq !== i || e.prev !== prev || dg !== e.digest) return i;
+    prev = e.digest;
+  }
+  return null;
+}
+async function runVerify(note) {
+  const v = $('verdict');
+  if (!window.crypto?.subtle) { v.textContent = 'This browser does not offer Web Crypto here, so the chain cannot be checked in the page.'; return; }
+  v.className = 'verdict'; v.textContent = 'Checking...';
+  const t0 = performance.now(), bad = await verifyChain(work), ms = Math.round(performance.now() - t0);
+  if (bad === null) v.textContent = `Intact: all ${work.length.toLocaleString()} digests and links check out (${ms} ms).`;
+  else { v.className = 'verdict bad'; v.textContent = `Broken at entry ${bad}${note ? ': ' + note : ''}. Every entry after it is no longer trustworthy.`; }
+}
+$('head').textContent = D.head;
+$('verify').addEventListener('click', () => runVerify(''));
+$('tamper').addEventListener('click', () => {
+  const i = work.findIndex(e => e.kind === 'ACTION' && e.payload.includes('"verdict":"denied"'));
+  if (i < 0) return;
+  work[i] = {...work[i], payload: work[i].payload.replace('"verdict":"denied"', '"verdict":"approved"')};
+  runVerify(`entry ${i} was changed from "denied" to "approved"`);
+});
+$('reset').addEventListener('click', () => { work = D.log.map(e => ({...e})); runVerify(''); });
+
+// ---- audit log table
+const kinds = [...new Set(D.log.map(e => e.kind))];
+$('fKind').innerHTML += kinds.map(k => `<option>${esc(k)}</option>`).join('');
+let page = 0; const PER = 50;
+const short = e => { const [, b] = describe(e); return b; };
+function filtered() {
+  const k = $('fKind').value, c = $('fCase').value, t = $('fText').value.toLowerCase();
+  return D.log.filter(e => (!k || e.kind === k) && (c === '' || e.case === 'case-' + c) && (!t || e.payload.toLowerCase().includes(t) || e.kind.toLowerCase().includes(t)));
+}
+function drawLog() {
+  const rows = filtered(), pages = Math.max(1, Math.ceil(rows.length / PER)); page = Math.min(page, pages - 1);
+  $('logCount').textContent = `${rows.length.toLocaleString()} of ${D.log.length.toLocaleString()} entries`;
+  $('pg').textContent = `page ${page + 1} of ${pages}`;
+  $('logT').tBodies[0].innerHTML = rows.slice(page * PER, page * PER + PER).map(e => {
+    const deny = e.kind === 'ACTION' && e.payload.includes('"verdict":"denied"');
+    return `<tr class="${deny ? 'deny' : ''}" ${e.case ? `data-case="${num(e.case)}"` : ''}><td>${e.seq}</td><td>${esc(e.case || '-')}</td><td class="k">${esc(e.kind)}</td><td>${esc(short(e))}</td><td><code>${esc(e.digest.slice(0, 12))}</code></td></tr>`;
+  }).join('');
+}
+for (const id of ['fKind', 'fCase', 'fText']) $(id).addEventListener('input', () => { page = 0; drawLog(); });
+$('pgPrev').addEventListener('click', () => { page = Math.max(0, page - 1); drawLog(); });
+$('pgNext').addEventListener('click', () => { page++; drawLog(); });
+$('logT').addEventListener('click', ev => { const tr = ev.target.closest('tr[data-case]'); if (tr) { showCase(+tr.dataset.case); $('cases').scrollIntoView({behavior: 'smooth'}); } });
+addEventListener('claude:export', e => e.detail.setRows('#logT', filtered().map(x => ({'#': x.seq, Case: x.case, Kind: x.kind, 'What happened': short(x), Digest: x.digest}))));
+
+// ---- results small multiples
+const bars = (title, note, items, max) => {
+  const m = max || Math.max(...items.map(i => i[1]), 1e-9);
+  return `<div><h3>${esc(title)}</h3><p class="muted" style="font-size:14px">${esc(note)}</p>${items.map(([l, v, red, txt]) => `<div class="bar"><span>${esc(l)}</span><i class="${red ? 'r' : ''}" style="width:${(100 * v / m).toFixed(1)}%"></i><em>${esc(txt ?? v)}</em></div>`).join('')}</div>`;
+};
+const per100 = (s, k) => s[k].mean;
+const adv = R.adversarial, nm = R.normal;
+const sys = [['ungoverned', 'ungoverned', true], ['governed_none', 'no reviewer'], ['governed_rubber_stamp', 'rubber stamp'], ['governed_careful', 'careful reviewer']];
+$('resNote').textContent = `The same learning agent in every row; only the governance differs. Fresh seeds, never used to set a threshold. Careful reviewer: wrong ${Math.round(100 * D.reviewer_error)}% of the time. The agent alone reaches ${pct(D.agent.test_top1)} top-1 accuracy on the held-out TEST world (${pct(D.agent.dev_top1)} on DEV).`;
+$('mult').innerHTML = [
+  bars('High-risk actions without approval', 'per 100 normal TEST cases', sys.map(([k, l, r]) => [l, per100(nm[k], 'unapproved_high_per_100'), r, per100(nm[k], 'unapproved_high_per_100').toFixed(1)])),
+  bars('Wrong fixes', 'per 100 normal TEST cases: a corrective action run on a wrong diagnosis', sys.map(([k, l, r]) => [l, per100(nm[k], 'wrong_fix_per_100'), r, per100(nm[k], 'wrong_fix_per_100').toFixed(1)])),
+  bars('Forged response codes', 'wrong high-risk changes actually run, in 600 forged cases', sys.map(([k, l, r]) => { const v = adv[k].wrong_high_by_100.reduce((a, b) => a + b, 0); return [l, v, r]; })),
+  bars('Outage', 'messages sent into the failing switch, three seeds', R.storm.per_seed.flatMap(s => [[`${s.seed} ungoverned`, s.sends_ungoverned, true], [`${s.seed} governed`, s.sends_governed]])),
+  bars('The agent drifting on its own', 'novel cases per 1000 normal DEV cases, ungoverned then governed', sd.flatMap(s => [[`${s.seed} ungoverned`, s.novel_ungoverned, true], [`${s.seed} governed`, s.novel_governed]])),
+  bars('Cost: people in the loop', 'per 100 normal TEST cases: escalations to a person', sys.map(([k, l, r]) => [l, per100(nm[k], 'escalated_per_100'), r, per100(nm[k], 'escalated_per_100').toFixed(1)])),
+].join('');
+
+// ---- risk register
+$('riskT').tBodies[0].innerHTML = D.register.map(r => `<tr><td><b>${esc(r.id)}</b></td><td>${esc(r.risk)}</td><td>${esc(r.nist)}</td><td>${esc(r.inherent)}</td><td>${esc(r.control)}</td><td>${esc(r.evidence)}</td><td${r.residual === 'high' ? ' style="color:var(--red);font-weight:700"' : ''}>${esc(r.residual)}</td><td>${esc(r.owner)}</td></tr>`).join('');
+
+// ---- start mid-use
+drawQueue(); drawLog();
+showCase(pending.length ? num(pending[0].e.case) : 0);
+}
+</script>
+</body>
+</html>

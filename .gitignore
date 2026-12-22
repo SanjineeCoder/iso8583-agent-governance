@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.coverage
+.mypy_cache/
+.ipynb_checkpoints/
+report/*.aux
+report/*.pdf
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.out
